@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariage Coralie et Gaël</title>
+<meta name="claude:search" content="Site de mariage en français pour Coralie et Gaël, le 15 mai 2027 au Château-Ferme de Profondval, avec compte à rebours, programme de la journée en frise horaire, accès, informations pratiques, liste de mariage et formulaire de réponse. Illustration animée d'une ferme-château en carré au milieu des prés, qui passe en boucle du jour à la nuit avec coucher de soleil, lune, étoiles et guirlandes lumineuses,, dans des tons vert pastel et rose poudré. De temps en temps, une petite saynète en bulles de bande dessinée s'affiche entre le ciel et le château. Le jour, des invités discutent autour de mange-debouts devant le château ; la nuit, des notes de musique s'en échappent. Wedding website, faire-part en ligne, RSVP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Architects+Daughter&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121d18);--ink:light-dark(#24382d,#e8f2ea);--soft:light-dark(#5c6f63,#b2c6b8);--green:light-dark(#4f7d5f,#a9d3b4);--deep:light-dark(#2f4a3a,#0b140f);--mint:light-dark(#e6f1e7,#1b2b22);--blush:light-dark(#fbe7ea,#2e1f24);--pink:light-dark(#c4506d,#f4a9bb);--line:light-dark(#cfe1d2,#2c4436);--sky1:light-dark(#f9d7de,#1d2433);--sky2:light-dark(#eef6ea,#3a3446);--hill1:light-dark(#cfe5cf,#2a4033);--hill2:light-dark(#b5d6b8,#203328);--hill3:light-dark(#9cc7a2,#182a20);--wall:light-dark(#fbf8f4,#cfd3cc);--wall2:light-dark(#e6ddd6,#9ea39b);--roof:light-dark(#7d8894,#3b434c);--roof2:light-dark(#5f6a76,#2b3138);--sun:light-dark(#fff3f0,#f2efe6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:.4em}
+h3{font-size:24px}
+a{color:var(--pink)}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{max-width:62ch;color:var(--soft);margin:0 0 2em}
+.note{font-size:13px;color:var(--soft)}
+button,input,select,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px)}
+nav b{font:400 22px Marcellus,serif;color:var(--green);flex:none;padding:14px 0}
+nav .scroll{display:flex;gap:4px;margin-left:auto;scrollbar-width:none}
+nav .scroll a{flex:none;text-decoration:none;color:var(--ink);padding:14px 10px;font-size:15px;white-space:nowrap}
+nav .scroll a:hover{color:var(--pink)}
+.nav-rsvp{flex:none;background:var(--pink);color:var(--bg);border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px;text-decoration:none;margin-left:6px}
+.nav-rsvp:hover{filter:brightness(1.06)}
+@media(max-width:700px){nav b{display:none}nav .wrap{gap:8px;padding-right:12px}nav .scroll{margin-left:0;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}nav .scroll a{padding:14px 9px}}
+</style>
+<nav><div class="wrap"><b>C &amp; G</b><div class="scroll">
+<a href="#histoire">Notre histoire</a><a href="#programme">Programme</a><a href="#lieu">Le lieu</a><a href="#infos">Infos pratiques</a><a href="#liste">Liste de mariage</a>
+</div><a href="#rsvp" class="nav-rsvp">Répondre</a></div></nav>
+
+<style>
+.hero{--sky1:#86c8ef;--sky2:#e2f4fb;--hill1:#cfe5cf;--hill2:#b5d6b8;--hill3:#9cc7a2;--wall:#fbf8f4;--wall2:#e6ddd6;--roof:#7d8894;--roof2:#5f6a76;--sun:#fff3c4;--pink:#c4506d;--tp:0%;position:relative;background:linear-gradient(var(--sky1),var(--sky2) 75%);text-align:center;padding:24px 16px 0;overflow:hidden;display:flex;flex-direction:column;min-height:calc(100vh - var(--navh,53px));min-height:calc(100svh - var(--navh,53px))}
+.hero .kick{font-size:15px;color:var(--green);margin:0 0 14px}
+.hero h1{font-size:clamp(36px,min(9vw,9.5svh),104px);color:var(--deep)}
+.hero h1 span{display:block;font-size:.45em;color:var(--pink);margin:.15em 0}
+.hero .date{font:400 clamp(20px,3vw,28px) Marcellus,serif;margin:18px 0 6px}
+.hero .place{color:var(--soft);margin:0}
+.hero .place span{white-space:nowrap;display:inline-block}
+.hero .place i{font-style:normal}
+@media(max-width:520px){.hero .place span{display:block}.hero .place .sep{display:none}.hero .date{margin-top:14px}.count{margin-top:20px}.cta{margin-top:22px}}
+.hero .night{position:absolute;inset:0;background:linear-gradient(#141a33,#2c2a4a 45%,#6b4a6e 85%);opacity:0;pointer-events:none}
+.stars{position:absolute;inset:0 0 34% 0;opacity:0}
+.stars i{position:absolute;border-radius:50%;opacity:var(--hi);animation:st var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes st{from{opacity:var(--lo)}to{opacity:var(--hi)}}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+.hero svg{--nc:#1b2238;--n:0%;--n-hill1:color-mix(in srgb,var(--hill1),var(--nc) var(--n));--n-hill2:color-mix(in srgb,var(--hill2),var(--nc) var(--n));--n-hill3:color-mix(in srgb,var(--hill3),var(--nc) var(--n));--n-wall:color-mix(in srgb,var(--wall),var(--nc) calc(var(--n)*.8));--n-wall2:color-mix(in srgb,var(--wall2),var(--nc) calc(var(--n)*.8));--n-roof:color-mix(in srgb,var(--roof),var(--nc) var(--n));--n-roof2:color-mix(in srgb,var(--roof2),var(--nc) var(--n));--n-fl1:color-mix(in srgb,var(--pink),var(--nc) calc(var(--n)*.5));--n-fl2:color-mix(in srgb,var(--sun),var(--nc) var(--n))}
+.hero svg .tw{animation:tw 1.4s ease-in-out infinite alternate}
+.hero .ht{position:relative;z-index:0;will-change:transform,opacity;flex:0 0 auto;margin-block:auto;display:flex;flex-direction:column;align-items:center;padding-bottom:12px}
+.hero svg{position:relative;z-index:1;display:block;overflow:visible;width:calc(100% + 32px);margin-inline:-16px;flex:1 1 0;min-height:180px;max-height:min(56svh,72vw,600px)}
+.count{display:flex;justify-content:center;gap:clamp(10px,3vw,28px);margin:26px 0 0;flex-wrap:wrap}
+@media(max-height:560px){.hero{padding-top:12px}.hero h1{font-size:34px}.hero h1 span{display:inline;margin:0 .25em}.hero .date{margin:4px 0 2px;font-size:19px}.count{margin-top:6px}.count strong{font-size:28px}.cta{margin-top:10px;padding:10px 24px}.hero svg{min-height:120px}}
+@media(max-height:460px){.hero .place{display:none}.count small{font-size:13px}}
+.count div{min-width:72px}
+.count strong{display:block;font:400 clamp(30px,5vw,46px)/1 Marcellus,serif;color:var(--green)}
+.count small{font-size:14px;color:var(--soft)}
+.cta{display:inline-block;margin-top:26px;background:var(--pink);color:#fff;text-decoration:none;padding:13px 28px;border-radius:999px;font-weight:600;position:relative;z-index:2}
+.cta:hover{filter:brightness(1.06)}
+.hero .cta{text-shadow:none}
+.bub{position:absolute;z-index:4;pointer-events:none;display:none;text-shadow:none;width:max-content}
+.bub.on{display:block}
+.bub .in{position:relative;background:#fff;color:#1f2a24;border:2px solid #1f2a24;border-radius:18px;padding:5px 13px 6px;font:400 clamp(14px,1.25vw,16px)/1.25 'Architects Daughter','Comic Sans MS',cursive;white-space:nowrap;box-shadow:2px 2px 0 rgba(31,42,36,.16);animation:pop .4s cubic-bezier(.3,1.5,.5,1) both}
+.bub .in::before,.bub .in::after{content:"";position:absolute;left:calc(50% + var(--tx,0px));border-style:solid}
+.sky{top:30px;left:calc(50% + min(28vw,400px));transform:translateX(-72%)}
+.sky .in{transform-origin:72% 0;--tx:22%}
+.sky .in::before{bottom:100%;margin-left:-8px;border-width:0 8px 13px;border-color:transparent transparent #1f2a24}
+.sky .in::after{bottom:calc(100% - 3px);margin-left:-5px;border-width:0 5px 9px;border-color:transparent transparent #fff}
+.cast{transform:translate(-50%,-100%)}
+.cast .in{transform-origin:var(--ox,50%) 100%}
+.cast .in::before{top:100%;margin-left:-8px;border-width:13px 8px 0;border-color:#1f2a24 transparent transparent}
+.cast .in::after{top:calc(100% - 3px);margin-left:-5px;border-width:9px 5px 0;border-color:#fff transparent transparent}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:700px){.sky{left:auto;right:10px;top:14px;transform:none}}
+.hero .kick,.hero .place,.hero .count small{color:color-mix(in srgb,#3f5c4a,#e6dfee var(--tp))}
+.hero h1,.hero .date{color:color-mix(in srgb,#21352a,#fbf7f2 var(--tp))}
+.hero h1 span,.hero .count strong{color:color-mix(in srgb,#b8435f,#f6b3c3 var(--tp))}
+.hero .ht{text-shadow:0 0 18px color-mix(in srgb,rgba(255,255,255,.85),rgba(12,16,34,.85) var(--tp)),0 0 4px color-mix(in srgb,rgba(255,255,255,.6),rgba(12,16,34,.6) var(--tp))}
+.hero .dusk{position:absolute;inset:0;background:linear-gradient(transparent 15%,rgba(255,176,150,.8) 80%);opacity:0;pointer-events:none}
+</style>
+<header class="hero" id="haut">
+<div class="dusk" id="dusk" aria-hidden="true"></div>
+<div class="night" id="night" aria-hidden="true"><div class="stars" id="stars"></div></div>
+<div class="ht" id="ht">
+<h1>Coralie <span>&amp;</span> Gaël</h1>
+<p class="date">Samedi 15 mai 2027</p>
+<p class="place"><span>Château-Ferme de Profondval</span><i class="sep"> · </i><span>Court-Saint-Étienne</span></p>
+<div class="count" id="count" aria-live="polite">
+<div><strong id="cd-j">–</strong><small>jours</small></div>
+<div><strong id="cd-h">–</strong><small>heures</small></div>
+<div><strong id="cd-m">–</strong><small>minutes</small></div>
+</div>
+<a class="cta" href="#rsvp">Confirmer votre présence</a>
+</div>
+<svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Une ferme-château en carré, avec sa tour-porche, au milieu des prés fleuris">
+<defs>
+<linearGradient id="g-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--n-hill2)"/><stop offset="1" style="stop-color:var(--n-hill3)"/></linearGradient>
+</defs>
+<g id="p-sun"><g id="sun-a"><circle id="sun" cx="345" cy="112" r="46" style="fill:var(--sun)" opacity=".9"/></g>
+<g id="moon-a" opacity="0"><circle cx="408" cy="110" r="34" fill="#fdf7e8"/><circle cx="397" cy="102" r="7" fill="#ece3cf"/><circle cx="417" cy="121" r="5" fill="#ece3cf"/><circle cx="420" cy="97" r="4" fill="#ece3cf"/></g></g>
+<g id="p-far">
+<path d="M0 250 C160 200 300 214 420 236 C560 200 720 196 860 226 C980 204 1100 208 1200 232 L1200 300 L0 300Z" style="fill:var(--n-hill1)"/>
+<path d="M-1000 236 C-760 206 -520 214 -300 232 C-180 214 -80 222 0 250 L0 300 L-1000 300Z M1200 232 C1320 210 1440 206 1560 226 C1760 204 1980 212 2200 236 L2200 300 L1200 300Z" style="fill:var(--n-hill1)"/>
+<g style="fill:var(--n-hill2)"><circle cx="-340" cy="228" r="28"/><circle cx="-306" cy="220" r="34"/><circle cx="-272" cy="232" r="22"/><circle cx="1480" cy="222" r="30"/><circle cx="1516" cy="214" r="36"/><circle cx="1552" cy="228" r="24"/></g>
+<g style="fill:var(--n-hill2)">
+<circle cx="120" cy="236" r="26"/><circle cx="150" cy="228" r="32"/><circle cx="182" cy="240" r="22"/>
+<circle cx="1010" cy="226" r="30"/><circle cx="1046" cy="218" r="36"/><circle cx="1084" cy="232" r="24"/>
+</g>
+</g>
+<path d="M0 300 C200 270 420 282 600 296 C800 280 1000 272 1200 290 L1200 440 L0 440Z" fill="url(#g-hill)"/>
+<path d="M-1000 292 C-760 278 -520 272 -300 286 C-180 294 -80 300 0 300 L0 440 L-1000 440Z" fill="url(#g-hill)"/>
+<path d="M1200 290 C1380 280 1560 276 1760 288 C1920 296 2060 292 2200 284 L2200 440 L1200 440Z" fill="url(#g-hill)"/>
+<g style="fill:var(--n-hill3)"><circle cx="-160" cy="300" r="28"/><circle cx="-132" cy="312" r="22"/><circle cx="1360" cy="298" r="30"/><circle cx="1392" cy="310" r="22"/></g>
+<g id="p-castle">
+<g>
+<path d="M330 282 L330 214 L870 214 L870 282Z" style="fill:var(--n-wall2)"/>
+<path d="M318 216 L360 170 L840 170 L882 216Z" style="fill:var(--n-roof2)"/>
+<path d="M300 300 L300 236 L480 236 L480 300Z" style="fill:var(--n-wall)"/>
+<path d="M286 240 L336 194 L460 194 L494 240Z" style="fill:var(--n-roof)"/>
+<path d="M286 240 L494 240 L494 246 L286 246Z" style="fill:var(--n-roof2)"/>
+<path d="M720 300 L720 236 L900 236 L900 300Z" style="fill:var(--n-wall)"/>
+<path id="rw-roof" d="M706 240 L740 194 L864 194 L914 240Z" style="fill:var(--n-roof)"/>
+<path d="M706 240 L914 240 L914 246 L706 246Z" style="fill:var(--n-roof2)"/>
+<path d="M480 300 L480 250 L720 250 L720 300Z" style="fill:var(--n-wall2)"/>
+<path d="M474 254 L496 224 L704 224 L726 254Z" style="fill:var(--n-roof2)"/>
+<g style="fill:var(--n-roof2)" opacity=".75">
+<rect x="324" y="258" width="16" height="22" rx="2"/><rect x="372" y="258" width="16" height="22" rx="2"/><rect x="420" y="258" width="16" height="22" rx="2"/>
+<rect x="766" y="258" width="16" height="22" rx="2"/><rect x="814" y="258" width="16" height="22" rx="2"/><rect x="862" y="258" width="16" height="22" rx="2"/>
+<rect x="508" y="266" width="14" height="18" rx="2"/><rect x="678" y="266" width="14" height="18" rx="2"/>
+</g>
+<path d="M560 304 L560 176 L640 176 L640 304Z" style="fill:var(--n-wall)"/>
+<path d="M614 176 L640 176 L640 304 L614 304Z" style="fill:var(--n-wall2)"/>
+<path id="tw-roof" d="M548 180 L600 104 L652 180Z" style="fill:var(--n-roof)"/>
+<path d="M600 104 L652 180 L620 180Z" style="fill:var(--n-roof2)"/>
+<path d="M600 104 L600 86" style="stroke:var(--n-roof2)" stroke-width="3"/>
+<path d="M578 304 L578 262 Q600 236 622 262 L622 304Z" style="fill:var(--n-roof2)"/>
+<rect x="590" y="196" width="20" height="26" rx="10" style="fill:var(--n-roof2)" opacity=".75"/>
+<g id="win" fill="#ffd98a" opacity="0">
+<rect x="324" y="258" width="16" height="22" rx="2"/><rect x="372" y="258" width="16" height="22" rx="2"/><rect x="420" y="258" width="16" height="22" rx="2"/>
+<rect x="766" y="258" width="16" height="22" rx="2"/><rect x="814" y="258" width="16" height="22" rx="2"/><rect x="862" y="258" width="16" height="22" rx="2"/>
+<rect x="508" y="266" width="14" height="18" rx="2"/><rect x="678" y="266" width="14" height="18" rx="2"/>
+<rect x="590" y="196" width="20" height="26" rx="10"/>
+<path d="M578 304 L578 262 Q600 236 622 262 L622 304Z" opacity=".55"/>
+</g>
+</g>
+<g fill="none" style="stroke:var(--pink)" stroke-width="2" opacity=".8">
+<path d="M480 250 Q520 266 560 250 M640 250 Q680 266 720 250"/>
+</g>
+<g style="fill:var(--pink)"><circle cx="500" cy="258" r="3"/><circle cx="520" cy="262" r="3"/><circle cx="540" cy="258" r="3"/><circle cx="660" cy="258" r="3"/><circle cx="680" cy="262" r="3"/><circle cx="700" cy="258" r="3"/></g>
+<g id="lights" opacity="0"></g>
+<g style="fill:var(--n-hill3)">
+<circle cx="250" cy="290" r="30"/><circle cx="222" cy="300" r="24"/><circle cx="278" cy="302" r="22"/>
+<circle cx="950" cy="288" r="32"/><circle cx="980" cy="302" r="24"/><circle cx="922" cy="304" r="20"/>
+</g>
+<g id="party"></g>
+<g id="notes"></g>
+</g>
+<g id="p-front">
+<path d="M0 380 C240 350 460 360 640 380 C820 362 1020 352 1200 370 L1200 440 L0 440Z" style="fill:var(--n-hill2)"/>
+<path d="M-1000 372 C-760 354 -520 358 -300 372 C-160 380 -60 384 0 380 L0 440 L-1000 440Z M1200 370 C1400 356 1620 354 1840 368 C1980 376 2100 374 2200 366 L2200 440 L1200 440Z" style="fill:var(--n-hill2)"/>
+<g id="flowers"></g>
+</g>
+</svg>
+<div class="bub sky" id="b-sky" aria-hidden="true"><div class="in"></div></div>
+<div class="bub cast" id="b-cast" aria-hidden="true"><div class="in"></div></div>
+</header>
+
+<style>
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.story p{margin:0 0 1em;max-width:62ch}
+.steps{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.steps li{position:relative;padding:0 0 26px 26px}
+.steps li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--green)}
+.steps li:last-child::before{background:var(--pink);border-color:var(--pink)}
+.steps b{display:block;font:400 22px Marcellus,serif;color:var(--green)}
+.steps span{color:var(--soft)}
+@media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="histoire"><div class="wrap story">
+<div>
+<h2>Notre histoire</h2>
+<p>Deux jeunes recrutés ensemble dans la même entreprise. Une longue formation passée à s'entraider et à refaire le monde sur le bord de la Meuse.</p>
+<p>Depuis, il y a eu Célian, Basile, un chien, des chats et, après 15 années ensemble, une demande en mariage au sommet d'un volcan (enfin presque).</p>
+<p>Nous avons hâte de fêter ce nouveau chapitre avec vous.</p>
+</div>
+<ol class="steps">
+<li><b>2011</b><span>Rencontre à Wépion</span></li>
+<li><b>2015</b><span>Naissance du primo héritier mâle et achat du premier domaine</span></li>
+<li><b>2019</b><span>Élargissement familial avec l'arrivée du cadet</span></li>
+<li><b>2020</b><span>Exil pré-covid et installation en terre de BéWé</span></li>
+<li><b>2026</b><span>La demande, en tenue de trek</span></li>
+<li><b>15 mai 2027</b><span>Le grand jour, avec vous</span></li>
+</ol>
+</div></section>
+
+<style>
+#programme{background:var(--mint)}
+.tl{display:grid;gap:10px}
+.tl .r{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:18px;align-items:center;background:var(--bg);border-radius:14px;padding:16px 20px}
+.tl time{display:block;font:400 26px/1 Marcellus,serif;color:var(--green)}
+.tl h3{font-size:21px;margin-top:6px}
+.tl small{color:var(--soft);font-size:15px}
+.tl .track{position:relative;height:16px;background:var(--mint);border-radius:999px}
+.tl .bar{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--pink)}
+.tl .r:nth-child(odd) .bar{background:var(--green)}
+.tl .bar.open{-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent);mask-image:linear-gradient(90deg,#000 45%,transparent)}
+.ticks{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:18px;padding:0 20px;margin-bottom:6px}
+.ticks div{position:relative;height:18px;font-size:13px;color:var(--soft)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+@media(max-width:640px){.tl{gap:8px}.tl .r{grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px 16px}.tl .r>div:first-child{display:contents}.tl time{font-size:19px;grid-row:1/3}.tl h3{margin:0;font-size:19px}.tl small{grid-column:2}.tl .track{grid-column:1/-1;height:10px;margin-top:6px}.ticks{display:none}}
+</style>
+<section class="band" id="programme"><div class="wrap">
+<h2>Le programme</h2>
+<div class="ticks" aria-hidden="true"><i></i><div id="ticks"></div></div>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<style>
+.lieu{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:start}
+.lieu address{font-style:normal;font:400 clamp(24px,3vw,32px)/1.2 Marcellus,serif;margin:0 0 14px}
+.lieu .btns{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 0}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--green);color:var(--green);text-decoration:none;font-weight:600}
+.pill.fill{background:var(--green);color:var(--bg)}
+.spaces{display:grid;gap:12px}
+.spaces div{background:var(--blush);border-radius:16px;padding:18px 22px}
+.spaces b{display:block;font:400 22px Marcellus,serif;color:var(--pink)}
+.spaces span{color:var(--soft);font-size:16px}
+@media(max-width:820px){.lieu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="lieu"><div class="wrap lieu">
+<div>
+<h2>Le lieu</h2>
+<address>Château-Ferme de Profondval<br>Chemin de Profondval 2<br>1490 Court-Saint-Étienne</address>
+<div class="btns">
+<a class="pill fill" href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%A2teau-Ferme%20de%20Profondval%2C%20Chemin%20de%20Profondval%202%2C%201490%20Court-Saint-%C3%89tienne" rel="noopener">Itinéraire</a>
+<a class="pill" href="https://profondval.com/" rel="noopener">Site du domaine</a>
+</div>
+</div>
+<div class="spaces">
+<div><b>La cour</b><span>Accueil des invités et vin d'honneur</span></div>
+<div><b>Le jardin</b><span>Cérémonie</span></div>
+<div><b>La salle</b><span>Repas et soirée dansante</span></div>
+</div>
+</div></section>
+
+
+<style>
+#infos{background:var(--blush)}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 40px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 32px 18px 0;font-weight:500;font-size:18px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;color:var(--pink)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--soft);max-width:62ch}
+.palette{display:flex;gap:8px;margin:0 0 18px}
+.palette i{width:32px;height:32px;border-radius:50%;border:2px solid var(--line)}
+</style>
+<section class="band" id="infos"><div class="wrap">
+<h2>Infos pratiques</h2>
+<div class="faq" id="faq"></div>
+<p class="note" style="margin-top:16px">Réponses d'exemple, à vérifier et compléter.</p>
+</div></section>
+
+<style>
+#liste{background:#4f7d5f;color:#fff;text-align:center}
+#liste .lead{color:#e6f3e8;margin-inline:auto}
+#liste h2{color:#fff}
+.gifts{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:0 auto 28px;max-width:900px}
+.gifts div{background:rgba(255,255,255,.14);border-radius:16px;padding:20px 22px;flex:1 1 220px;text-align:left}
+.gifts b{display:block;font:400 22px Marcellus,serif;margin-bottom:4px}
+.gifts span{color:#e6f3e8;font-size:16px}
+.btn-light{display:inline-block;background:#fbe7ea;color:#2f4a3a;text-decoration:none;font-weight:600;padding:13px 28px;border-radius:999px}
+</style>
+<section class="band" id="liste"><div class="wrap">
+<h2>Liste de mariage</h2>
+<p class="lead">Votre présence est notre plus beau cadeau. Pour celles et ceux qui le souhaitent, nous avons ouvert une cagnotte pour notre voyage de noces aux Açores.</p>
+<div class="gifts">
+<div><b>Une nuit face à l'océan</b><span>Une étape dans une maison d'hôtes à Flores</span></div>
+<div><b>La sortie baleines</b><span>Une matinée en mer au large de Pico</span></div>
+<div><b>Un dîner sur le port</b><span>Poisson grillé et vinho verde à Horta</span></div>
+</div>
+<a class="btn-light" href="https://www.example.com" rel="noopener">Voir la cagnotte</a>
+<p class="note" style="color:#e6f3e8;margin-top:14px">Cagnotte et lien d'exemple.</p>
+</div></section>
+
+<style>
+.rsvp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:start}
+.rsvp .when{font:400 30px Marcellus,serif;color:var(--pink);margin:0 0 10px}
+form{background:var(--mint);border-radius:20px;padding:clamp(20px,3vw,34px);display:grid;gap:18px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
+label{display:grid;gap:6px;font-weight:500;font-size:16px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:11px 14px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-weight:500;margin-bottom:8px;font-size:16px}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice label{display:flex;align-items:center;gap:8px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;min-height:46px;cursor:pointer;font-weight:400}
+.choice input{accent-color:var(--pink);width:18px;height:18px;margin:0}
+.choice label:has(input:checked){border-color:var(--pink);background:var(--blush)}
+.go{background:var(--pink);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:600;cursor:pointer;min-height:48px;justify-self:start}
+:root[data-theme=dark] .go{color:#2a1219}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .go{color:#2a1219}}
+.out{display:none;background:var(--bg);border:1.5px dashed var(--pink);border-radius:14px;padding:18px}
+.out.on{display:grid;gap:12px}
+.out pre{margin:0;white-space:pre-wrap;font:16px/1.5 Jost,sans-serif}
+.out .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.out button{background:var(--green);color:var(--bg);border:0;border-radius:999px;padding:10px 22px;min-height:44px;font-weight:600;cursor:pointer}
+.err{color:var(--pink);font-weight:500;margin:0}
+#venir{display:grid;gap:18px}
+.thanks{background:var(--mint);border-style:solid;border-color:var(--green);padding:clamp(20px,3vw,34px)}
+.thanks .ty{margin:0;font:400 clamp(24px,3vw,30px)/1.2 Marcellus,serif;color:var(--green)}
+.go:disabled{opacity:.6;cursor:wait}
+@media(max-width:820px){.rsvp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="rsvp"><div class="wrap rsvp">
+<div>
+<h2>Serez-vous des nôtres ?</h2>
+<p class="when">Réponse avant le 15 mars 2027</p>
+<p>Remplissez le formulaire : votre réponse nous arrive directement.</p>
+<p>Une question, un imprévu ? Écrivez-nous :</p>
+<p>E-mail : <strong>coralie.gael@example.com</strong><br>Téléphone : <strong>0470 55 55 55</strong></p>
+<p class="note">Date limite et coordonnées d'exemple.</p>
+</div>
+<div>
+<form id="f" novalidate>
+<label for="r-nom">Prénom(s) et nom(s)<input type="text" id="r-nom" name="nom" autocomplete="name" placeholder="Camille et Antoine Dupont"></label>
+<div class="row">
+<label for="r-mail">E-mail<input type="email" id="r-mail" name="email" autocomplete="email" inputmode="email" placeholder="camille@exemple.be"></label>
+<label for="r-tel">Téléphone<input type="tel" id="r-tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="0470 12 34 56"></label>
+</div>
+<fieldset><legend>Serez-vous présents ?</legend>
+<div class="choice">
+<label><input type="radio" name="pres" id="r-oui" value="Avec joie" checked> Avec joie</label>
+<label><input type="radio" name="pres" id="r-non" value="Non malheureusement"> Non malheureusement</label>
+</div></fieldset>
+<div id="venir">
+<div class="row">
+<label for="r-ad">Nombre d'adultes<input type="number" id="r-ad" name="adultes" min="0" max="10" value="2" inputmode="numeric"></label>
+<label for="r-enf">Nombre d'enfants<input type="number" id="r-enf" name="enfants" min="0" max="10" value="0" inputmode="numeric"></label>
+</div>
+<fieldset id="moments"><legend>Vous serez là pour…</legend>
+<div class="choice">
+<label><input type="checkbox" id="r-ceremonie" value="La cérémonie" checked> La cérémonie</label>
+<label><input type="checkbox" id="r-vin" value="Le vin d'honneur" checked> Le vin d'honneur</label>
+<label><input type="checkbox" id="r-diner" value="Le repas et la soirée" checked> Le repas et la soirée</label>
+</div></fieldset>
+</div>
+<label for="r-msg">Un petit mot pour nous ?<textarea id="r-msg" placeholder="Allergies, âge des enfants, …"></textarea></label>
+<p class="err" id="err" hidden></p>
+<button class="go" type="submit" id="send">Envoyer ma réponse</button>
+<div class="out" id="out" aria-live="polite">
+<p style="margin:0">L'envoi automatique n'a pas fonctionné. Copiez ce message et envoyez-le-nous par e-mail ou par SMS :</p>
+<pre id="txt"></pre>
+<div class="acts"><button type="button" id="copy">Copier le message</button><span id="copied" class="note"></span></div>
+</div>
+</form>
+<div class="out thanks" id="done" aria-live="polite">
+<p class="ty" id="ty"></p>
+<p style="margin:0">Si vous voulez modifier quelque chose, envoyez simplement une nouvelle réponse : nous garderons la plus récente.</p>
+<div class="acts"><button type="button" id="again">Envoyer une autre réponse</button></div>
+</div>
+</div>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:#cfe1d2;text-align:center}
+footer p{margin:0}
+footer .names{font:400 clamp(32px,5vw,44px) Marcellus,serif;color:#fff;margin-bottom:8px}
+footer a{color:#f4b6c4}
+</style>
+<footer class="band">
+<p class="names">Coralie &amp; Gaël</p>
+<p>15 mai 2027 · Château-Ferme de Profondval</p>
+<p style="margin-top:16px"><a href="#haut">Retour en haut</a></p>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+
+const fl=[];for(let i=0;i<92;i++){const x=-1000+i*35+(i%3)*9,y=396+(i*37%28),c=i%3?'var(--n-fl1)':'var(--n-fl2)';fl.push(`<circle cx="${x}" cy="${y}" r="${4+i%3}" style="fill:${c}"/>`)}
+$('flowers').innerHTML=fl.join('');
+
+const day=[["15h00","15h30","Accueil des invités","Cour"],["15h30","16h30","Cérémonie","Jardin"],["16h30","18h30","Vin d'honneur","Cour"],["19h00","22h00","Repas","Salle"],["22h00","01h00","Soirée dansante","Salle","…"]];
+const mins=s=>{let[h,m]=s.split('h').map(Number);if(h<12)h+=24;return h*60+m};
+const t0=mins("15h00"),span=mins("01h00")-t0;
+$('tl').innerHTML=day.map(d=>{const a=(mins(d[0])-t0)/span*100,w=(mins(d[1])-mins(d[0]))/span*100;
+return `<div class="r"><div><time>${d[0]} – ${d[4]||d[1]}</time><h3>${d[2]}</h3><small>${d[3]}</small></div><div class="track"><div class="bar${d[4]?' open':''}" style="left:${a}%;width:${w}%"></div></div></div>`}).join('');
+$('ticks').innerHTML=["15h","17h","19h","21h","23h","…"].map((h,i)=>`<span style="left:${i*20}%">${h}</span>`).join('');
+
+
+const faq=[["Quel est le dress code ?","Élégant et champêtre. Une touche de vert sauge ou de rose poudré nous fera très plaisir ! La cérémonie a lieu dans le jardin : évitez les talons aiguilles.",1],
+["Comment venir ?","En voiture, entrez « Château-Ferme de Profondval, Court-Saint-Étienne » dans votre GPS. En train, la gare de Court-Saint-Étienne est la plus proche ; prévenez-nous si vous avez besoin qu'on vienne vous chercher."],
+["Les enfants sont-ils les bienvenus ?","Indiquez leur nombre et leur âge dans votre réponse pour que l'on puisse prévoir les repas et la place de chacun."],
+["Et s'il pleut ?","Mi-mai en Belgique, tout est possible ! Prévoyez une petite laine pour la soirée ; nous vous tiendrons au courant du plan B pour la cérémonie."],
+["Peut-on prendre des photos ?","Pendant la cérémonie, nous vous demandons de ranger vos téléphones : notre photographe s'en charge. Ensuite, faites-vous plaisir !"],
+["À quelle heure arriver ?","L'accueil commence à 15h00 dans la cour, et la cérémonie démarre à 15h30 précises. Arrivez tôt pour profiter d'un verre d'eau fraîche et trouver votre place."]];
+const pal='<div class="palette" aria-label="Couleurs du mariage"><i style="background:#cfe5cf"></i><i style="background:#9cc7a2"></i><i style="background:#4f7d5f"></i><i style="background:#f9d7de"></i><i style="background:#e98ea5"></i></div>';
+$('faq').innerHTML=faq.map((q,i)=>`<details${i===0?' open':''}><summary>${q[0]}</summary><p>${q[1]}</p>${q[2]?pal:''}</details>`).join('');
+
+const target=new Date(2027,4,15,15,30);
+const tick=()=>{const d=Math.max(0,target-new Date());$('cd-j').textContent=Math.floor(d/864e5);$('cd-h').textContent=Math.floor(d%864e5/36e5);$('cd-m').textContent=Math.floor(d%36e5/6e4)};
+tick();setInterval(tick,30000);
+
+const ht=$('ht'),svg=document.querySelector('.hero svg'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+const layers=[['p-sun',.45],['p-far',.22]].map(([i,k])=>[$(i),k]);
+let raf=0;
+const par=()=>{raf=0;const y=rm.matches?0:Math.min(Math.max(scrollY,0),innerHeight*1.3);
+ht.style.transform=y?`translate3d(0,${(y*.55).toFixed(1)}px,0)`:'';ht.style.opacity=y?Math.max(0,1-y/(innerHeight*.75)).toFixed(3):'';
+const W=svg.clientWidth,H=svg.clientHeight,sc=Math.min(H/440,W/660)||1,u=1/sc,vb=`${(600-W/sc/2).toFixed(1)} ${(440-H/sc).toFixed(1)} ${(W/sc).toFixed(1)} ${(H/sc).toFixed(1)}`;
+if(svg.getAttribute('viewBox')!==vb)svg.setAttribute('viewBox',vb);
+layers.forEach(([g,k])=>g.setAttribute('transform',`translate(0 ${(y*k*u).toFixed(1)})`))};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(par)},{passive:true});
+const navEl=document.querySelector('nav'),navH=()=>document.documentElement.style.setProperty('--navh',navEl.offsetHeight+'px');
+addEventListener('resize',()=>{navH();par()});rm.addEventListener?.('change',par);navH();par();
+
+const hero=$('haut'),night=$('night'),stars=$('stars'),sunA=$('sun-a'),sun=$('sun'),moonA=$('moon-a'),win=$('win'),lights=$('lights'),dusk=$('dusk');
+{let q=20270515;const rnd=()=>{q=q+0x6D2B79F5|0;let t=Math.imul(q^q>>>15,1|q);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const tints=['#ffffff','#ffffff','#fff4dc','#e2eaff'];
+stars.innerHTML=Array.from({length:120},()=>{const b=rnd(),big=b>.93,sz=big?2.6+rnd()*1.4:1+rnd()**2*2,hi=big?1:.45+rnd()*.55,c=tints[Math.floor(rnd()*4)];
+return `<i style="left:${(rnd()*100).toFixed(2)}%;top:${(rnd()**1.35*100).toFixed(2)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;background:${c};--hi:${hi.toFixed(2)};--lo:${(hi*(.2+rnd()*.5)).toFixed(2)};--d:${(1.8+rnd()*4.5).toFixed(1)}s;--dl:-${(rnd()*6).toFixed(1)}s${big?`;box-shadow:0 0 ${(sz*2.5).toFixed(0)}px ${(sz*.6).toFixed(1)}px rgba(255,248,230,.55)`:''}"></i>`}).join('')}
+const strings=[[600,150,465,232,318,238],[600,150,735,232,882,238],[300,248,390,272,478,252],[722,252,810,272,900,248]];
+const cols=['#ffe6a8','#ffb7c8','#c9f2d3'];let bi=0;
+lights.innerHTML=strings.map(([x0,y0,cx,cy,x1,y1])=>{let d=`<path d="M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}" fill="none" stroke="#3a3f4f" stroke-width="1.2"/>`;
+for(let k=1;k<12;k++){const t=k/12,u=1-t,x=u*u*x0+2*u*t*cx+t*t*x1,y=u*u*y0+2*u*t*cy+t*t*y1+4;
+d+=`<g class="bk" data-t="${(.6+(bi*7%40)/100).toFixed(2)}" opacity="0"><circle class="tw" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${cols[bi%3]}" style="animation-delay:${(bi%5)*.3}s"/></g>`;bi++}return d}).join('');
+const bulbs=[...lights.querySelectorAll('.bk')];
+const cl=v=>Math.min(1,Math.max(0,v)),ease=x=>x<.5?2*x*x:1-((2-2*x)**2)/2;
+const setP=p=>{
+night.style.opacity=cl(p*1.15).toFixed(3);
+stars.style.opacity=cl((p-.55)/.35).toFixed(3);
+const s=ease(cl(p/.55));sunA.setAttribute('transform',`translate(0 ${(s*230).toFixed(1)})`);
+sun.style.fill=`color-mix(in srgb,var(--sun),#ff9f8f ${(s*70).toFixed(0)}%)`;
+const m=ease(cl((p-.45)/.45));moonA.setAttribute('transform',`translate(0 ${((1-m)*200).toFixed(1)})`);moonA.setAttribute('opacity',cl((p-.45)/.15).toFixed(2));
+svg.style.setProperty('--n',(ease(p)*62).toFixed(1)+'%');
+win.setAttribute('opacity',cl((p-.5)/.2).toFixed(2));
+lights.setAttribute('opacity',cl((p-.55)/.05).toFixed(2));
+bulbs.forEach(b=>b.setAttribute('opacity',p>=+b.dataset.t?1:0));
+dusk.style.opacity=(Math.sin(Math.PI*cl((p-.08)/.62))*.9).toFixed(3);
+hero.style.setProperty('--tp',(ease(cl((p-.355)/.06))*100).toFixed(1)+'%');
+};
+const NS='http://www.w3.org/2000/svg',rnd2=Math.random,party=$('party'),gN=$('notes');
+const skins=['#f1c9a5','#e0ac85','#c68863','#8d5a3c','#f6d7bf'],hairs=['#3b2a20','#6b4a2b','#c99b5a','#1f1a17','#a8432f','#d9c7a3'];
+const dresses=['#f4a9bb','#9cc7a2','#b9a7d9','#a9cfe8','#f3dcc0'],suits=['#1f2a44','#1c1c1f','#5d6470','#2b3a5c','#3a3d42'],ties=['#c4506d','#9cc7a2','#f4a9bb','#7a2e3e','#b9a7d9'];
+const tables=[450,650,795];
+const tableSvg=x=>`<g transform="translate(${x} 338)"><path d="M-10 -24 L10 -24 L7 0 L-7 0Z" style="fill:var(--n-wall)"/><path d="M2 -24 L10 -24 L7 0 L3 0Z" style="fill:var(--n-wall2)"/><ellipse cy="-24" rx="10" ry="2.6" style="fill:var(--n-wall)"/><rect x="-8.4" y="-15" width="16.8" height="2.6" style="fill:var(--n-fl1)"/></g>`;
+const figSvg=i=>{const dr=i%2===0,k=i>>1,c=dr?dresses[k%5]:suits[k%5],sk=skins[(i*2)%skins.length],hr=hairs[(i*3)%hairs.length],lg=dr?sk:c,ac=dr?sk:`color-mix(in srgb,${c},#000 25%)`;
+return `<g class="fi"><rect class="l1" x="-3.2" y="-11" width="2.8" height="11" rx="1.2" fill="${lg}"/><rect class="l2" x="0.4" y="-11" width="2.8" height="11" rx="1.2" fill="${lg}"/>`+
+(dr?`<path d="M-3.6 -25h7.2l4.6 19h-16.4z" fill="${c}"/>`:`<rect x="-4.6" y="-25" width="9.2" height="15" rx="3" fill="${c}"/><path d="M1.6 -25L3.4 -20.6L4.6 -25Z" fill="#fff"/><path d="M2.6 -23.8h1.2l.4 5-1 1-1-1z" fill="${ties[k%5]}"/>`)+
+`<g class="a1"><rect x="-1.2" y="0" width="2.4" height="10" rx="1.2" style="fill:${ac}"/><circle cy="10" r="1.4" fill="${sk}"/></g><g class="hd">`+
+(dr?`<rect x="-4.9" y="-31" width="3.4" height="9" rx="1.6" fill="${hr}"/>`:'')+
+`<circle cy="-29.5" r="4.3" fill="${sk}"/><circle cx="4.2" cy="-29" r="1.1" fill="${sk}"/><circle cx="2.1" cy="-30.4" r=".6" fill="#2a2522"/><path d="M-4.4 -29.5a4.4 4.4 0 0 1 8.6 -1.6Q1 -32 -.4 -30.2L-1.2 -27.6Q-3.6 -27 -4.4 -29.5z" fill="${hr}"/></g></g>`};
+const spec=[[437,341,1],[463,343,-1],[637,340,1],[663,344,-1],[677,339,-1],[781,342,1],[809,344,-1],[530,346,1,1],[735,347,-1,1],[870,345,-1,1]];
+const guests=spec.map(([x,y,f,w],i)=>{const g=document.createElementNS(NS,'g');g.innerHTML=figSvg(i);
+return{g,x,y,f,w:!!w,tx:x,pause:1+rnd2()*3,talk:false,nt:0,ph:rnd2()*6,fi:g.firstChild,a1:g.querySelector('.a1'),hd:g.querySelector('.hd'),l1:g.querySelector('.l1'),l2:g.querySelector('.l2')}});
+party.innerHTML=tables.map(tableSvg).join('');
+const people=document.createElementNS(NS,'g');party.appendChild(people);
+const order=()=>[...guests].sort((a,b)=>a.y-b.y).forEach(o=>people.appendChild(o.g));order();
+const notes=[],ncol=['#ffe6a8','#ffb7c8','#ffffff','#c9f2d3'];let nAcc=0,lastT=0;
+const noteSvg=k=>k?'<ellipse rx="3.4" ry="2.5" transform="rotate(-20)"/><ellipse cx="9" cy="-2" rx="3.4" ry="2.5" transform="rotate(-20 9 -2)"/><rect x="2.3" y="-13" width="1.4" height="13"/><rect x="11.3" y="-15" width="1.4" height="13"/><path d="M2.3 -13L12.7 -15V-11.8L2.3 -9.8Z"/>':'<ellipse rx="3.4" ry="2.5" transform="rotate(-20)"/><rect x="2.3" y="-14" width="1.4" height="14"/><path d="M3.7 -14q5 3 4 9q-1-4-4-5z"/>';
+const life=(now,p)=>{const dt=lastT?Math.min(.1,(now-lastT)/1000):0;lastT=now;
+const vis=1-cl((p-.22)/.18);people.setAttribute('opacity',vis.toFixed(2));
+if(vis>0)guests.forEach(o=>{let walking=false;
+if(o.w){if(o.pause>0)o.pause-=dt;else{const d=o.tx-o.x;if(Math.abs(d)<1){o.pause=2+rnd2()*4;const t=tables[Math.floor(rnd2()*3)];o.tx=Math.min(880,Math.max(420,t+(rnd2()<.5?-1:1)*(24+rnd2()*10)))}else{o.f=Math.sign(d);o.x+=o.f*Math.min(Math.abs(d),14*dt);walking=true}}}
+if(now>o.nt){o.talk=!walking&&rnd2()<.6;o.nt=now+1500+rnd2()*2500}
+const ph=now/120,leg=walking?Math.sin(ph)*22:0,bob=walking?-Math.abs(Math.sin(ph))*1.2:0;
+const a1=walking?Math.sin(ph)*-24:o.talk?-25-(Math.sin(now/260+o.ph)*.5+.5)*55:4;
+o.g.setAttribute('transform',`translate(${o.x.toFixed(1)} ${(o.y+bob).toFixed(1)})`);
+o.fi.setAttribute('transform',`scale(${o.f} 1)`);
+o.l1.setAttribute('transform',`rotate(${leg.toFixed(1)} -2 -11)`);o.l2.setAttribute('transform',`rotate(${(-leg).toFixed(1)} 2 -11)`);
+o.a1.setAttribute('transform',`translate(0.4 -23.5) rotate(${a1.toFixed(1)})`);
+o.hd.setAttribute('transform',`rotate(${o.talk?(Math.sin(now/420+o.ph)*5).toFixed(1):0} 0 -25)`)});
+const night=cl((p-.72)/.2);
+nAcc=night>0?nAcc+dt*7*night:0;
+while(nAcc>=1){nAcc-=1;const nk=rnd2()<.4?1:0,g=document.createElementNS(NS,'g');g.innerHTML=noteSvg(nk);g.setAttribute('fill',ncol[Math.floor(rnd2()*4)]);gN.appendChild(g);
+notes.push({g,x:330+rnd2()*540,y:232+rnd2()*30,t:0,life:2.8+rnd2()*1.8,ph:rnd2()*6,v:20+rnd2()*14,s:.75+rnd2()*.4})}
+for(let i=notes.length-1;i>=0;i--){const n=notes[i];n.t+=dt;const a=n.t/n.life;
+if(a>=1){n.g.remove();notes.splice(i,1);continue}
+n.g.setAttribute('transform',`translate(${(n.x+Math.sin(n.t*2+n.ph)*6).toFixed(1)} ${(n.y-n.v*n.t).toFixed(1)}) scale(${n.s.toFixed(2)})`);
+n.g.setAttribute('opacity',(Math.min(1,n.t/.4)*(1-a)).toFixed(2))}};
+life(performance.now(),0);
+const DAY=5000,FADE=12000,NIGHT=7000,CYCLE=DAY+FADE+NIGHT+FADE;let st=0,run=0;
+const at=e=>{e%=CYCLE;if(e<DAY)return 0;e-=DAY;if(e<FADE)return e/FADE;e-=FADE;if(e<NIGHT)return 1;return 1-(e-NIGHT)/FADE};
+const step=now=>{if(!st)st=now;const p=at(now-st);setP(p);life(now,p);run=requestAnimationFrame(step)};
+const go=()=>{cancelAnimationFrame(run);st=0;if(rm.matches){setP(0);return}run=requestAnimationFrame(step)};
+rm.addEventListener?.('change',go);go();
+
+const bS=$('b-sky'),bC=$('b-cast'),roof=$('rw-roof');
+const lines=[[bS,"Il était temps !"],[bC,"C'est une cérémonie laïque."],[bS,"C'est du joli !"]];
+const wait=ms=>new Promise(res=>setTimeout(res,ms));
+let busy=false;
+const scene=async()=>{
+if(busy||document.hidden||scrollY>hero.offsetHeight*.5)return;
+busy=true;await wait(100);
+for(const[b,txt]of lines){
+b.firstElementChild.textContent=txt;b.classList.add('on');
+if(b===bC){const h=hero.getBoundingClientRect(),rr=roof.getBoundingClientRect(),tx=rr.left+rr.width/2-h.left,bw=b.offsetWidth,w=bw/2+10,x=Math.min(Math.max(tx+bw/2-24,w),h.width-w),d=tx-x;b.style.left=x.toFixed(0)+'px';b.style.top=(rr.top-h.top-18).toFixed(0)+'px';b.style.setProperty('--tx',d.toFixed(0)+'px');b.style.setProperty('--ox',(bw/2+d).toFixed(0)+'px')}
+await wait(txt.length>20?3300:2700);b.classList.remove('on');await wait(400)}
+busy=false};
+const later=(a,b)=>setTimeout(()=>{scene();later(25000,55000)},a+Math.random()*(b-a));
+later(6000,12000);
+
+const GF='https://docs.google.com/forms/d/e/1FAIpQLScvXxJ3SNJIM-lx57PqTYZm8mochLyEIEaL0v1ArgKJBCrWHg/formResponse';
+const sync=()=>{$('venir').style.display=$('r-non').checked?'none':''};
+$('r-oui').addEventListener('change',sync);$('r-non').addEventListener('change',sync);sync();
+const moments=()=>['r-ceremonie','r-vin','r-diner'].filter(i=>$(i).checked).map(i=>$(i).value);
+const letter=(nom,oui,ad,enf,msg)=>{let t=`Bonjour Coralie et Gaël,\n\n`;
+if(oui){const m=moments().map(x=>x.toLowerCase()),list=m.length>1?m.slice(0,-1).join(', ')+' et '+m[m.length-1]:m[0];
+const qui=[ad?`${ad} adulte${ad>1?'s':''}`:'',enf?`${enf} enfant${enf>1?'s':''}`:''].filter(Boolean).join(' et ');
+t+=`${nom}${qui?` (${qui})`:''} ser${ad+enf>1?'ont ravis':'a ravi(e)'} d'être à vos côtés le 15 mai 2027`+(list?`, pour ${list}`:'')+`.\n`}
+else t+=`${nom} ne pourra malheureusement pas être présent(e) le 15 mai 2027, mais pensera très fort à vous.\n`;
+if(msg)t+=`\n${msg}\n`;return t+`\nÀ très bientôt !`};
+$('f').addEventListener('submit',async e=>{e.preventDefault();
+const nom=$('r-nom').value.trim(),mail=$('r-mail').value.trim(),tel=$('r-tel').value.trim();
+const bad=!nom?['r-nom',"Indiquez votre nom pour que l'on sache qui répond."]:!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)?['r-mail','Indiquez une adresse e-mail valide.']:(tel.replace(/\D/g,'').length<8)?['r-tel','Indiquez un numéro de téléphone.']:null;
+if(bad){$('err').textContent=bad[1];$('err').hidden=false;$(bad[0]).focus();return}
+$('err').hidden=true;$('out').classList.remove('on');
+const oui=$('r-oui').checked,ad=Math.max(0,parseInt($('r-ad').value,10)||0),enf=Math.max(0,parseInt($('r-enf').value,10)||0),msg=$('r-msg').value.trim();
+const d=new URLSearchParams();
+d.append('entry.614942920',nom);
+d.append('entry.2012070127',oui?'Avec joie':'Non malheureusement');
+d.append('entry.280246998',mail);d.append('entry.655133248',tel);
+if(oui){d.append('entry.1699090355',String(ad));d.append('entry.543085675',String(enf));moments().forEach(m=>d.append('entry.1315124391',m))}
+if(msg)d.append('entry.1034693604',msg);
+const btn=$('send');btn.disabled=true;btn.textContent='Envoi…';
+try{await fetch(GF,{method:'POST',mode:'no-cors',body:d});
+$('ty').textContent=oui?`Merci ${nom} ! On a hâte de vous voir le 15 mai.`:`Merci ${nom}, vous nous manquerez !`;
+$('f').hidden=true;$('done').classList.add('on');$('done').scrollIntoView({block:'nearest'})}
+catch(err){$('txt').textContent=letter(nom,oui,ad,enf,msg)+`\n\n${mail} · ${tel}`;$('out').classList.add('on');$('copied').textContent='';$('out').scrollIntoView({block:'nearest'})}
+finally{btn.disabled=false;btn.textContent='Envoyer ma réponse'}
+});
+$('again').addEventListener('click',()=>{$('f').reset();sync();$('done').classList.remove('on');$('f').hidden=false;$('r-nom').focus()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('txt').textContent);$('copied').textContent='Copié ! Collez-le dans un e-mail ou un SMS.'}catch(e){$('copied').textContent='Sélectionnez le texte ci-dessus pour le copier.'}});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
