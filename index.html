@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mariage Coralie et Gaël</title>
-<meta name="claude:search" content="Site de mariage en français pour Coralie et Gaël, le 15 mai 2027 au Château-Ferme de Profondval, avec compte à rebours, programme de la journée en frise horaire, accès, informations pratiques, lien vers la liste de mariage et formulaire de réponse. Illustration animée d'une ferme-château en carré au milieu des prés, qui passe en boucle du jour à la nuit avec coucher de soleil, lune, étoiles et guirlandes lumineuses, dans des tons vert sauge et jaune citron. Le jour, des invités discutent autour de mange-debouts devant le château ; la nuit, des notes de musique s'en échappent. Wedding website, faire-part en ligne, RSVP.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Site de mariage en français pour Coralie et Gaël, le 15 mai 2027 au Château-Ferme de Profondval, avec compte à rebours, programme de la journée en frise horaire, accès, informations pratiques, liste de mariage pour un voyage en famille et formulaire de réponse. Illustration animée d'une ferme-château en carré au milieu des prés, qui passe en boucle du jour à la nuit avec coucher de soleil, lune, étoiles et guirlandes lumineuses, dans des tons vert sauge et jaune citron. Le jour, des invités discutent autour de mange-debouts devant le château ; la nuit, des notes de musique s'en échappent. Wedding website, faire-part en ligne, RSVP.">
 <style>
+@font-face{font-family:Marcellus;src:url(fonts/marcellus.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121d18);--ink:light-dark(#24382d,#e8f2ea);--soft:light-dark(#5c6f63,#b2c6b8);--green:light-dark(#4f7d5f,#a9d3b4);--deep:light-dark(#2f4a3a,#0b140f);--mint:light-dark(#e6f1e7,#1b2b22);--blush:light-dark(#fbe7ea,#2e1f24);--pink:light-dark(#c4506d,#f4a9bb);--line:light-dark(#cfe1d2,#2c4436);--sky1:light-dark(#f9d7de,#1d2433);--sky2:light-dark(#eef6ea,#3a3446);--hill1:light-dark(#cfe5cf,#2a4033);--hill2:light-dark(#b5d6b8,#203328);--hill3:light-dark(#9cc7a2,#182a20);--wall:light-dark(#fbf8f4,#cfd3cc);--wall2:light-dark(#e6ddd6,#9ea39b);--roof:light-dark(#7d8894,#3b434c);--roof2:light-dark(#5f6a76,#2b3138);--sun:light-dark(#fff3f0,#f2efe6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root{--hacc:#c4506d;--hacc-n:#f6b3c3;--acct:var(--pink);--onacc:var(--bg);--hacct:var(--hacc);--honacc:#fff}
@@ -54,15 +53,15 @@ nav .links a:hover{color:var(--acct)}
 .drawer li a{display:block;padding:15px 0;border-bottom:1px solid var(--line);font:400 24px Marcellus,serif;color:var(--ink);text-decoration:none}
 .drawer li a:hover{color:var(--acct)}
 .drawer .nav-rsvp{align-self:flex-start;margin:24px 0 0;padding:12px 26px;font-size:16px}
-@media(max-width:820px){nav .links{display:none}.burger{display:inline-flex}nav .nav-rsvp{margin-left:auto}nav .wrap{gap:10px}}
+@media(max-width:960px){nav .links{display:none}.burger{display:inline-flex}nav .nav-rsvp{margin-left:auto}nav .wrap{gap:10px}}
 </style>
 <nav><div class="wrap"><b>C &amp; G</b><div class="links">
-<a href="#histoire">Notre histoire</a><a href="#programme">Programme</a><a href="#lieu">Le lieu</a><a href="#infos">Infos pratiques</a>
+<a href="#histoire">Notre histoire</a><a href="#programme">Programme</a><a href="#lieu">Le lieu</a><a href="#infos">Infos pratiques</a><a href="#liste">Liste de mariage</a>
 </div><a href="#rsvp" class="nav-rsvp">Répondre</a><button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></nav>
 <div class="scrim" id="scrim"></div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
 <div class="top"><b>C &amp; G</b><button class="burger" id="close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<ul><li><a href="#histoire">Notre histoire</a></li><li><a href="#programme">Programme</a></li><li><a href="#lieu">Le lieu</a></li><li><a href="#infos">Infos pratiques</a></li></ul>
+<ul><li><a href="#histoire">Notre histoire</a></li><li><a href="#programme">Programme</a></li><li><a href="#lieu">Le lieu</a></li><li><a href="#infos">Infos pratiques</a></li><li><a href="#liste">Liste de mariage</a></li></ul>
 <a href="#rsvp" class="nav-rsvp">Répondre</a>
 </div>
 
@@ -116,13 +115,13 @@ nav .links a:hover{color:var(--acct)}
 </div>
 <svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Une ferme-château en carré, avec sa tour-porche, au milieu des prés fleuris">
 <defs>
-<linearGradient id="g-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--n-hill2)"/><stop offset="1" style="stop-color:var(--n-hill3)"/></linearGradient>
+<linearGradient id="g-hill" gradientUnits="userSpaceOnUse" x1="0" y1="272" x2="0" y2="440"><stop offset="0" style="stop-color:var(--n-hill2)"/><stop offset="1" style="stop-color:var(--n-hill3)"/></linearGradient>
 </defs>
 <g id="p-sun"><g id="sun-a"><circle id="sun" cx="345" cy="112" r="46" style="fill:var(--sun)" opacity=".9"/></g>
 <g id="moon-a" opacity="0"><circle cx="408" cy="110" r="34" fill="#fdf7e8"/><circle cx="397" cy="102" r="7" fill="#ece3cf"/><circle cx="417" cy="121" r="5" fill="#ece3cf"/><circle cx="420" cy="97" r="4" fill="#ece3cf"/></g></g>
 <g id="p-far">
 <path d="M0 250 C160 200 300 214 420 236 C560 200 720 196 860 226 C980 204 1100 208 1200 232 L1200 300 L0 300Z" style="fill:var(--n-hill1)"/>
-<path d="M-1000 236 C-760 206 -520 214 -300 232 C-180 214 -80 222 0 250 L0 300 L-1000 300Z M1200 232 C1320 210 1440 206 1560 226 C1760 204 1980 212 2200 236 L2200 300 L1200 300Z" style="fill:var(--n-hill1)"/>
+<path d="M-1000 236 C-760 206 -520 214 -300 232 C-180 214 -80 222 0 250 L0 300 L-1000 300Z M1200 232 C1320 210 1440 206 1560 226 C1760 204 1980 212 2200 236 L2200 300 L1200 300Z" style="fill:var(--n-hill1);stroke:var(--n-hill1);stroke-width:2"/>
 <g style="fill:var(--n-hill2)"><circle cx="-340" cy="228" r="28"/><circle cx="-306" cy="220" r="34"/><circle cx="-272" cy="232" r="22"/><circle cx="1480" cy="222" r="30"/><circle cx="1516" cy="214" r="36"/><circle cx="1552" cy="228" r="24"/></g>
 <g style="fill:var(--n-hill2)">
 <circle cx="120" cy="236" r="26"/><circle cx="150" cy="228" r="32"/><circle cx="182" cy="240" r="22"/>
@@ -130,8 +129,8 @@ nav .links a:hover{color:var(--acct)}
 </g>
 </g>
 <path d="M0 300 C200 270 420 282 600 296 C800 280 1000 272 1200 290 L1200 440 L0 440Z" fill="url(#g-hill)"/>
-<path d="M-1000 292 C-760 278 -520 272 -300 286 C-180 294 -80 300 0 300 L0 440 L-1000 440Z" fill="url(#g-hill)"/>
-<path d="M1200 290 C1380 280 1560 276 1760 288 C1920 296 2060 292 2200 284 L2200 440 L1200 440Z" fill="url(#g-hill)"/>
+<path d="M-1000 292 C-760 278 -520 272 -300 286 C-180 294 -80 300 0 300 L0 440 L-1000 440Z" fill="url(#g-hill)" stroke="url(#g-hill)" stroke-width="2"/>
+<path d="M1200 290 C1380 280 1560 276 1760 288 C1920 296 2060 292 2200 284 L2200 440 L1200 440Z" fill="url(#g-hill)" stroke="url(#g-hill)" stroke-width="2"/>
 <g style="fill:var(--n-hill3)"><circle cx="-160" cy="300" r="28"/><circle cx="-132" cy="312" r="22"/><circle cx="1360" cy="298" r="30"/><circle cx="1392" cy="310" r="22"/></g>
 <g id="p-castle">
 <g>
@@ -179,32 +178,28 @@ nav .links a:hover{color:var(--acct)}
 </g>
 <g id="p-front">
 <path d="M0 380 C240 350 460 360 640 380 C820 362 1020 352 1200 370 L1200 440 L0 440Z" style="fill:var(--n-hill2)"/>
-<path d="M-1000 372 C-760 354 -520 358 -300 372 C-160 380 -60 384 0 380 L0 440 L-1000 440Z M1200 370 C1400 356 1620 354 1840 368 C1980 376 2100 374 2200 366 L2200 440 L1200 440Z" style="fill:var(--n-hill2)"/>
+<path d="M-1000 372 C-760 354 -520 358 -300 372 C-160 380 -60 384 0 380 L0 440 L-1000 440Z M1200 370 C1400 356 1620 354 1840 368 C1980 376 2100 374 2200 366 L2200 440 L1200 440Z" style="fill:var(--n-hill2);stroke:var(--n-hill2);stroke-width:2"/>
 <g id="flowers"></g>
 </g>
 </svg>
 </header>
 
 <style>
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
-.story p{margin:0 0 1em;max-width:62ch}
-.steps{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-.steps li{position:relative;padding:0 0 26px 26px}
-.steps li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--green)}
-.steps li:last-child::before{background:var(--pink);border-color:var(--pink)}
-.steps b{display:block;font:400 22px Marcellus,serif;color:var(--green)}
-.steps span{color:var(--soft)}
-@media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
+.story{max-width:880px}
+.steps{list-style:none;margin:8px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:0 28px;position:relative;padding-bottom:26px}
+.steps li::before{content:"";position:absolute;left:calc(9.5rem + 7px);top:8px;bottom:-8px;width:2px;background:var(--line)}
+.steps li:last-child::before{display:none}
+.steps li::after{content:"";position:absolute;left:calc(9.5rem + 1px);top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--green);box-sizing:border-box}
+.steps li:last-child::after{background:var(--pink);border-color:var(--pink)}
+.steps b{font:400 24px/1.2 Marcellus,serif;color:var(--green);text-align:right;padding-right:16px}
+.steps span{padding-left:22px;font-size:17px}
+@media(max-width:600px){.steps li{grid-template-columns:minmax(0,1fr);padding:0 0 24px 30px}.steps li::before{left:6px}.steps li::after{left:0}.steps b{text-align:left;font-size:22px;padding-right:0}.steps span{padding-left:0}}
 </style>
 <section class="band" id="histoire"><div class="wrap story">
-<div>
 <h2>Notre histoire</h2>
-<p>Deux jeunes recrutés ensemble dans la même entreprise. Une longue formation passée à s'entraider et à refaire le monde sur le bord de la Meuse.</p>
-<p>Depuis, il y a eu Célian, Basile, un chien, des chats et, après 15 années ensemble, une demande en mariage au sommet d'un volcan (enfin presque).</p>
-<p>Nous avons hâte de fêter ce nouveau chapitre avec vous.</p>
-</div>
 <ol class="steps">
-<li><b>2011</b><span>Rencontre à Wépion</span></li>
+<li><b>2011</b><span>Deux jeunes recrutés ensemble se rencontrent à Wépion. Une longue formation passée à s'entraider et à refaire le monde sur le bord de la Meuse.</span></li>
 <li><b>2015</b><span>Naissance du primo héritier mâle et achat du premier domaine</span></li>
 <li><b>2019</b><span>Élargissement familial avec l'arrivée du cadet</span></li>
 <li><b>2020</b><span>Exil pré-covid et installation en terre de BéWé</span></li>
@@ -219,7 +214,13 @@ nav .links a:hover{color:var(--acct)}
 .tl .r{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:18px;align-items:center;background:var(--bg);border-radius:14px;padding:16px 20px}
 .tl time{display:block;font:400 26px/1 Marcellus,serif;color:var(--green)}
 .tl h3{font-size:21px;margin-top:6px}
-.tl small{color:var(--soft);font-size:15px}
+.tl small{color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}
+.pl{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.wx{width:18px;height:18px;flex:none;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wx.sun{stroke:#c9a400}.wx.sun circle{fill:#f2d75a}
+.wx.rain{stroke:#5f8fbf}.wx.rain path:first-child{fill:light-dark(#e6eef6,#2a3846)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wxk{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-6px 0 22px;color:var(--soft);font-size:15px}
 .tl .track{position:relative;height:16px;background:var(--mint);border-radius:999px}
 .tl .bar{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--pink)}
 .tl .r:nth-child(odd) .bar{background:var(--green)}
@@ -231,6 +232,7 @@ nav .links a:hover{color:var(--acct)}
 </style>
 <section class="band" id="programme"><div class="wrap">
 <h2>Le programme</h2>
+<p class="wxk"><span class="pl" id="k-sun"></span><span class="pl" id="k-rain"></span></p>
 <div class="ticks" aria-hidden="true"><i></i><div id="ticks"></div></div>
 <div class="tl" id="tl"></div>
 </div></section>
@@ -315,7 +317,7 @@ legend{font-weight:500;margin-bottom:8px;font-size:16px}
 <section class="band" id="rsvp"><div class="wrap rsvp">
 <div class="intro">
 <h2>Serez-vous des nôtres ?</h2>
-<p class="when">Réponse avant le 15 mars 2027</p>
+<p class="when">Réponse avant le 1<sup>er</sup> février 2027</p>
 <p>Remplissez le formulaire : votre réponse nous arrive directement.</p>
 </div>
 <div class="contact">
@@ -384,19 +386,63 @@ legend{font-weight:500;margin-bottom:8px;font-size:16px}
 </div></section>
 
 <style>
+#liste{background:var(--mint)}
+.liste{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.liste p{max-width:58ch;margin:0 0 1em;font-size:17px}
+.trip{width:100%;height:auto;display:block;margin-top:10px}
+.bank{background:var(--bg);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+.bank h3{font-size:24px}
+.bank dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+.bank dt{color:var(--soft);font-size:15px}
+.bank dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.bank .todo{color:var(--soft);font-style:italic;font-weight:400}
+.bank button{justify-self:start;background:var(--green);color:var(--bg);border:0;border-radius:999px;padding:10px 22px;min-height:44px;font-weight:600;cursor:pointer}
+.bank button:disabled{opacity:.5;cursor:default}
+@media(max-width:820px){.liste{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="liste"><div class="wrap liste">
+<div>
+<h2>Liste de mariage</h2>
+<p>Votre présence est notre plus beau cadeau. Si vous souhaitez nous gâter, vous pouvez contribuer à notre projet de voyage avec Célian et Basile.</p>
+<p>Chaque participation, petite ou grande, nous rapprochera un peu plus du départ.</p>
+<svg class="trip" viewBox="0 0 560 120" aria-hidden="true"><path d="M30 96C140 20 260 110 360 52S500 30 530 40" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="30" cy="96" r="7" fill="var(--green)"/><g transform="translate(530 40) rotate(-12)"><path d="M-20 0h26l12-4c4-1 6 1 4 4l-12 6h-30z" fill="var(--pink)"/><path d="M-6 0l-12-16h6l18 16z" fill="var(--acct)"/><path d="M-6 6l-8 12h6l14-12z" fill="var(--acct)"/><path d="M-22 0l-6-8h5l7 8z" fill="var(--acct)"/></g></svg>
+</div>
+<div class="bank">
+<h3>Participer par virement</h3>
+<dl>
+<dt>Bénéficiaire</dt><dd>Coralie Michiels</dd>
+<dt>IBAN</dt><dd id="iban">BE38 0828 0385 3572</dd>
+<dt>Communication</dt><dd>Mariage CG + vos noms</dd>
+</dl>
+<button type="button" id="copy-iban">Copier l'IBAN</button>
+</div>
+</div></section>
+<style>
 footer{background:var(--deep);color:#cfe1d2;text-align:center}
 footer p{margin:0}
 footer .names{font:400 clamp(32px,5vw,44px) Marcellus,serif;color:#fff;margin-bottom:8px}
 footer a{color:var(--hacc-n)}
-footer .gift-btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 24px;border-radius:999px;background:var(--hacc-n);color:#24382d;font-weight:600;text-decoration:none}
-footer .gift-btn:hover{filter:brightness(1.04)}
+footer .sep2{margin:0 10px;opacity:.6}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--hacc-n);text-decoration:underline;cursor:pointer;min-height:44px}
+#priv{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 48px);border:0;border-radius:20px;padding:clamp(22px,4vw,36px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#priv::backdrop{background:rgba(12,22,16,.5)}
+#priv h2{font-size:clamp(28px,4vw,36px)}
+#priv p{margin:0 0 12px;line-height:1.6}
+#priv .close{margin-top:10px;background:var(--green);color:var(--bg);border:0;border-radius:999px;padding:10px 24px;min-height:44px;font-weight:600;cursor:pointer}
 </style>
 <footer class="band">
-<p class="names">Coralie &amp; Gaël</p>
+<p class="names">C&amp;G</p>
 <p><span style="display:inline-block">15 mai 2027 ·</span> <span style="display:inline-block">Château-Ferme de Profondval</span></p>
-<p style="margin-top:22px"><a class="gift-btn" href="https://www.example.com" rel="noopener">Liste de mariage</a></p>
-<p style="margin-top:22px"><a href="#haut">Retour en haut</a></p>
+<p style="margin-top:22px"><a href="#haut">Retour en haut</a><span class="sep2">·</span><button type="button" class="linkbtn" id="priv-open">Confidentialité</button></p>
 </footer>
+<dialog id="priv" aria-labelledby="priv-t">
+<h2 id="priv-t">Confidentialité</h2>
+<p>Ce site est destiné à l'organisation du mariage de Coralie et Gaël.</p>
+<p>Les informations transmises via nos formulaires sont traitées à l'aide de Google Forms et utilisées exclusivement pour l'organisation de notre mariage.</p>
+<p>Notre site est hébergé sur GitHub Pages, qui peut enregistrer les adresses IP des visiteurs à des fins de sécurité.</p>
+<p>Pour toute question concernant vos données personnelles ou pour demander leur suppression, vous pouvez nous contacter à l'adresse e-mail indiquée sur le site.</p>
+<button type="button" class="close" id="priv-close">Fermer</button>
+</dialog>
 
 <script>
 {
@@ -405,17 +451,18 @@ const $=i=>document.getElementById(i);
 const fl=[];for(let i=0;i<92;i++){const x=-1000+i*35+(i%3)*9,y=396+(i*37%28),c=i%3?'var(--n-fl1)':'var(--n-fl2)';fl.push(`<circle cx="${x}" cy="${y}" r="${4+i%3}" style="fill:${c}"/>`)}
 $('flowers').innerHTML=fl.join('');
 
-const day=[["15h00","15h30","Accueil des invités","Cour"],["15h30","16h30","Cérémonie","Jardin"],["16h30","18h30","Vin d'honneur","Cour"],["19h00","22h00","Repas","Salle"],["22h00","01h00","Soirée dansante","Salle","…"]];
+const day=[["15h00","15h30","Accueil des invités",["Cour","Salon"]],["15h30","16h30","Cérémonie",["Jardin","Orangerie"]],["16h30","18h30","Vin d'honneur",["Cour","Salon"]],["19h00","22h00","Repas","Grange"],["22h00","01h00","Soirée dansante","Grange","…"]];
+const SUN='<svg class="wx sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',RAIN='<svg class="wx rain" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15.5a4 4 0 0 1-.4-8A5.2 5.2 0 0 1 16.6 8a3.8 3.8 0 0 1 .4 7.5z"/><path d="M8.5 18.5l-1 2.5M12.5 18.5l-1 2.5M16.5 18.5l-1 2.5"/></svg>';
+const where=p=>Array.isArray(p)?`<span class="pl" title="S'il fait beau">${SUN}<span class="sr">S'il fait beau : </span>${p[0]}</span><span class="pl" title="S'il pleut">${RAIN}<span class="sr">S'il pleut : </span>${p[1]}</span>`:`<span class="pl">${p}</span>`;
 const mins=s=>{let[h,m]=s.split('h').map(Number);if(h<12)h+=24;return h*60+m};
 const t0=mins("15h00"),span=mins("01h00")-t0;
+$('k-sun').innerHTML=SUN+"S'il fait beau";$('k-rain').innerHTML=RAIN+"S'il pleut";
 $('tl').innerHTML=day.map(d=>{const a=(mins(d[0])-t0)/span*100,w=(mins(d[1])-mins(d[0]))/span*100;
-return `<div class="r"><div><time>${d[0]} – ${d[4]||d[1]}</time><h3>${d[2]}</h3><small>${d[3]}</small></div><div class="track"><div class="bar${d[4]?' open':''}" style="left:${a}%;width:${w}%"></div></div></div>`}).join('');
+return `<div class="r"><div><time>${d[0]} – ${d[4]||d[1]}</time><h3>${d[2]}</h3><small>${where(d[3])}</small></div><div class="track"><div class="bar${d[4]?' open':''}" style="left:${a}%;width:${w}%"></div></div></div>`}).join('');
 $('ticks').innerHTML=["15h","17h","19h","21h","23h","…"].map((h,i)=>`<span style="left:${i*20}%">${h}</span>`).join('');
 
 
 const faq=[["Quel est le dress code ?","Élégant et selon vos goûts, pas de couleurs imposées ;)"],
-["Les enfants sont-ils les bienvenus ?","À confirmer."],
-["Et s'il pleut ?","Mi-mai en Belgique, tout est possible ! Prévoyez une petite laine pour la soirée ; nous vous tiendrons au courant du plan B pour la cérémonie."],
 ["À quelle heure arriver ?","L'accueil commence à 15h00 dans la cour, et la cérémonie démarre à 15h30 précises. Arrivez tôt pour profiter d'un verre d'eau fraîche et trouver votre place."]];
 $('faq').innerHTML=faq.map((q,i)=>`<details${i===0?' open':''}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
@@ -513,7 +560,10 @@ if(open)setTimeout(()=>$('close').focus(),50);else burger.focus({preventScroll:t
 burger.addEventListener('click',()=>menu(true));$('close').addEventListener('click',()=>menu(false));scrim.addEventListener('click',()=>menu(false));
 drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))menu(false)});
-addEventListener('resize',()=>{if(innerWidth>820&&drawer.classList.contains('open'))menu(false)});
+addEventListener('resize',()=>{if(innerWidth>960&&drawer.classList.contains('open'))menu(false)});
+$('copy-iban').addEventListener('click',async()=>{const b=$('copy-iban');try{await navigator.clipboard.writeText($('iban').textContent.replace(/\s/g,''));b.textContent='IBAN copié !'}catch(e){b.textContent='Sélectionnez l\'IBAN pour le copier'}setTimeout(()=>b.textContent="Copier l'IBAN",2500)});
+{const d=$('priv');$('priv-open').addEventListener('click',()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}});$('priv-close').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})}
 const GF='https://docs.google.com/forms/d/e/1FAIpQLScvXxJ3SNJIM-lx57PqTYZm8mochLyEIEaL0v1ArgKJBCrWHg/formResponse';
 const sync=()=>{$('venir').style.display=$('r-non').checked?'none':''};
 $('r-oui').addEventListener('change',sync);$('r-non').addEventListener('change',sync);sync();
