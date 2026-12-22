@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mariage Coralie et Gaël</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22240%20236%20774%20832%22%3E%3Cg%20fill%3D%22%234F7D5F%22%3E%3Cpath%20d%3D%22M771%20271%20C724%20278%20659%20253%20584%20253%20C394%20248%20251%20399%20253%20568%20C254%20728%20383%20845%20564%20846%20C637%20849%20699%20830%20740%20810%20L767%20688%20H758%20C719%20775%20662%20823%20581%20826%20C434%20829%20342%20712%20342%20555%20C342%20395%20440%20273%20575%20273%20C662%20273%20736%20324%20755%20405%20H765%20C765%20360%20760%20315%20771%20271%20Z%22/%3E%3Cpath%20d%3D%22M405%20708%20C438%20570%20561%20450%20716%20451%20C797%20449%20870%20483%20927%20473%20C920%20522%20920%20568%20920%20615%20H909%20C883%20529%20815%20469%20731%20470%20C588%20470%20486%20595%20488%20753%20C488%20766%20489%20778%20490%20789%20C460%20769%20432%20740%20405%20708%20Z%22/%3E%3Cpath%20d%3D%22M402%20819%20C432%20833%20467%20844%20502%20851%20C534%20951%20626%201034%20729%201033%20C789%201033%20828%201014%20851%20982%20C864%20963%20858%20883%20858%20841%20C858%20781%20838%20768%20785%20764%20V753%20L1002%20748%20V758%20C965%20766%20946%20784%20942%20820%20C936%20866%20935%20960%20947%20983%20C886%201027%20806%201056%20726%201056%20C572%201056%20423%20954%20402%20819%20Z%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:search" content="Site de mariage en français pour Coralie et Gaël, le 15 mai 2027 au Château-Ferme de Profondval, avec compte à rebours, programme de la journée en frise horaire, accès, informations pratiques, liste de mariage pour un voyage en famille et formulaire de réponse. Illustration animée d'une ferme-château en carré au milieu des prés, qui passe en boucle du jour à la nuit avec coucher de soleil, lune, étoiles et guirlandes lumineuses, dans des tons vert sauge et jaune citron. Le jour, des invités discutent autour de mange-debouts devant le château ; la nuit, des notes de musique s'en échappent. Wedding website, faire-part en ligne, RSVP.">
 <style>
 @font-face{font-family:Marcellus;src:url(fonts/marcellus.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -34,7 +35,8 @@ button,input,select,textarea{font:inherit;font-size:16px}
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px)}
-nav b{font:400 22px Marcellus,serif;color:var(--green);flex:none;padding:14px 0}
+nav .logo{flex:none;display:flex;align-items:center;color:var(--green);padding:6px 0}
+.cg{display:block;height:40px;width:auto}
 nav .links{display:flex;gap:4px;margin-left:auto}
 nav .links a{flex:none;text-decoration:none;color:var(--ink);padding:14px 10px;font-size:15px;white-space:nowrap}
 nav .links a:hover{color:var(--acct)}
@@ -47,7 +49,7 @@ nav .links a:hover{color:var(--acct)}
 .drawer{position:fixed;top:0;right:0;bottom:0;z-index:20;width:min(84vw,330px);background:var(--bg);box-shadow:-12px 0 40px rgba(0,0,0,.18);display:flex;flex-direction:column;padding:10px 24px max(24px,env(safe-area-inset-bottom,0px));transform:translateX(100%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s;overflow-y:auto}
 .drawer.open{transform:none;visibility:visible;transition:transform .28s ease}
 .drawer .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.drawer .top b{font:400 22px Marcellus,serif;color:var(--green)}
+.drawer .top .logo{color:var(--green)}
 .drawer .burger{display:inline-flex}
 .drawer ul{list-style:none;margin:0;padding:0}
 .drawer li a{display:block;padding:15px 0;border-bottom:1px solid var(--line);font:400 24px Marcellus,serif;color:var(--ink);text-decoration:none}
@@ -55,12 +57,13 @@ nav .links a:hover{color:var(--acct)}
 .drawer .nav-rsvp{align-self:flex-start;margin:24px 0 0;padding:12px 26px;font-size:16px}
 @media(max-width:960px){nav .links{display:none}.burger{display:inline-flex}nav .nav-rsvp{margin-left:auto}nav .wrap{gap:10px}}
 </style>
-<nav><div class="wrap"><b>C &amp; G</b><div class="links">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cg" viewBox="240 236 774 832"><path d="M771 271 C724 278 659 253 584 253 C394 248 251 399 253 568 C254 728 383 845 564 846 C637 849 699 830 740 810 L767 688 H758 C719 775 662 823 581 826 C434 829 342 712 342 555 C342 395 440 273 575 273 C662 273 736 324 755 405 H765 C765 360 760 315 771 271 Z"/><path d="M405 708 C438 570 561 450 716 451 C797 449 870 483 927 473 C920 522 920 568 920 615 H909 C883 529 815 469 731 470 C588 470 486 595 488 753 C488 766 489 778 490 789 C460 769 432 740 405 708 Z"/><path d="M402 819 C432 833 467 844 502 851 C534 951 626 1034 729 1033 C789 1033 828 1014 851 982 C864 963 858 883 858 841 C858 781 838 768 785 764 V753 L1002 748 V758 C965 766 946 784 942 820 C936 866 935 960 947 983 C886 1027 806 1056 726 1056 C572 1056 423 954 402 819 Z"/></symbol></svg>
+<nav><div class="wrap"><a class="logo" href="#haut" aria-label="Coralie et Gaël, retour en haut"><svg class="cg" viewBox="0 0 774 832" role="img" aria-label="C et G"><use href="#cg" fill="currentColor"/></svg></a><div class="links">
 <a href="#histoire">Notre histoire</a><a href="#programme">Programme</a><a href="#lieu">Le lieu</a><a href="#infos">Infos pratiques</a><a href="#liste">Liste de mariage</a>
 </div><a href="#rsvp" class="nav-rsvp">Répondre</a><button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></nav>
 <div class="scrim" id="scrim"></div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-<div class="top"><b>C &amp; G</b><button class="burger" id="close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="top"><span class="logo"><svg class="cg" viewBox="0 0 774 832" role="img" aria-label="C et G"><use href="#cg" fill="currentColor"/></svg></span><button class="burger" id="close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <ul><li><a href="#histoire">Notre histoire</a></li><li><a href="#programme">Programme</a></li><li><a href="#lieu">Le lieu</a></li><li><a href="#infos">Infos pratiques</a></li><li><a href="#liste">Liste de mariage</a></li></ul>
 <a href="#rsvp" class="nav-rsvp">Répondre</a>
 </div>
@@ -405,7 +408,7 @@ legend{font-weight:500;margin-bottom:8px;font-size:16px}
 <h2>Liste de mariage</h2>
 <p>Votre présence est notre plus beau cadeau. Si vous souhaitez nous gâter, vous pouvez contribuer à notre projet de voyage avec Célian et Basile.</p>
 <p>Chaque participation, petite ou grande, nous rapprochera un peu plus du départ.</p>
-<svg class="trip" viewBox="0 0 560 120" aria-hidden="true"><path d="M30 96C140 20 260 110 360 52S500 30 530 40" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="30" cy="96" r="7" fill="var(--green)"/><g transform="translate(530 40) rotate(-12)"><path d="M-20 0h26l12-4c4-1 6 1 4 4l-12 6h-30z" fill="var(--pink)"/><path d="M-6 0l-12-16h6l18 16z" fill="var(--acct)"/><path d="M-6 6l-8 12h6l14-12z" fill="var(--acct)"/><path d="M-22 0l-6-8h5l7 8z" fill="var(--acct)"/></g></svg>
+<svg class="trip" viewBox="0 0 560 120" aria-hidden="true"><path d="M30 96C140 20 260 110 360 52S468 28 500 35" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="30" cy="96" r="7" fill="var(--green)"/><g transform="translate(526 41) rotate(13)" fill="var(--acct)"><path d="M3 -2L-7 -19H-12L-5 -2Z"/><path d="M3 2L-7 19H-12L-5 2Z"/><path d="M-14 -1.6L-19 -8H-22.5L-19.5 -1.6Z"/><path d="M-14 1.6L-19 8H-22.5L-19.5 1.6Z"/><path d="M-19 -2.4H13C19 -2.4 23 -1.2 23 0S19 2.4 13 2.4H-19C-21 2.4 -22 1.2 -22 0S-21 -2.4 -19 -2.4Z"/></g></svg>
 </div>
 <div class="bank">
 <h3>Participer par virement</h3>
@@ -420,7 +423,8 @@ legend{font-weight:500;margin-bottom:8px;font-size:16px}
 <style>
 footer{background:var(--deep);color:#cfe1d2;text-align:center}
 footer p{margin:0}
-footer .names{font:400 clamp(32px,5vw,44px) Marcellus,serif;color:#fff;margin-bottom:8px}
+footer .names{color:#fff;margin:0 0 10px;display:flex;justify-content:center}
+footer .names .cg{height:clamp(72px,9vw,96px)}
 footer a{color:var(--hacc-n)}
 footer .sep2{margin:0 10px;opacity:.6}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--hacc-n);text-decoration:underline;cursor:pointer;min-height:44px}
@@ -431,7 +435,7 @@ footer .sep2{margin:0 10px;opacity:.6}
 #priv .close{margin-top:10px;background:var(--green);color:var(--bg);border:0;border-radius:999px;padding:10px 24px;min-height:44px;font-weight:600;cursor:pointer}
 </style>
 <footer class="band">
-<p class="names">C&amp;G</p>
+<p class="names"><svg class="cg" viewBox="0 0 774 832" role="img" aria-label="C et G"><use href="#cg" fill="currentColor"/></svg></p>
 <p><span style="display:inline-block">15 mai 2027 ·</span> <span style="display:inline-block">Château-Ferme de Profondval</span></p>
 <p style="margin-top:22px"><a href="#haut">Retour en haut</a><span class="sep2">·</span><button type="button" class="linkbtn" id="priv-open">Confidentialité</button></p>
 </footer>
