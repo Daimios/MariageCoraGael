@@ -281,7 +281,15 @@ details p:last-child{margin-bottom:18px}
 .rsvp .intro{grid-area:intro}.rsvp .fwrap{grid-area:form}.rsvp .contact{grid-area:contact}
 .rsvp .intro p:last-child{margin-bottom:0}
 .rsvp .when{font:400 30px Marcellus,serif;color:var(--acct);margin:0 0 10px}
-form{background:var(--mint);border-radius:20px;padding:clamp(20px,3vw,34px);display:grid;gap:18px}
+form{display:grid;gap:18px}
+.rcard{background:var(--mint);border-radius:20px;padding:clamp(16px,3vw,30px)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:999px;padding:4px;margin-bottom:22px}
+.tabs button{min-height:44px;border:0;border-radius:999px;background:none;color:var(--soft);font-weight:600;font-size:16px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--pink);color:var(--onacc)}
+.hint{margin:0;color:var(--soft)}
+.rcard .thanks{background:var(--bg)}
+.tyacts{display:flex;flex-wrap:wrap;gap:10px}
+.go.ghostbtn{background:none;color:var(--green);border:1.5px solid var(--green)}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
 label{display:grid;gap:6px;font-weight:500;font-size:16px}
 input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{width:100%;padding:11px 14px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
@@ -329,7 +337,12 @@ legend{font-weight:500;margin-bottom:8px;font-size:16px}
 <p>E-mail : <a href="mailto:gael.et.cora@gmail.com"><strong>gael.et.cora@gmail.com</strong></a></p>
 </div>
 <div class="fwrap">
-<form id="f" novalidate>
+<div class="rcard" id="rcard">
+<div class="tabs" role="tablist" aria-label="Que voulez-vous nous envoyer ?">
+<button type="button" role="tab" id="t-pres" aria-selected="true" aria-controls="f">Présence</button>
+<button type="button" role="tab" id="t-anec" aria-selected="false" aria-controls="af" tabindex="-1">Anecdotes</button>
+</div>
+<form id="f" novalidate role="tabpanel" aria-labelledby="t-pres">
 <label for="r-nom">Prénom(s) et nom(s)<input type="text" id="r-nom" name="nom" autocomplete="name" placeholder="Camille et Antoine Dupont"></label>
 <div class="row">
 <label for="r-mail">E-mail<input type="email" id="r-mail" name="email" autocomplete="email" inputmode="email" placeholder="camille@exemple.be"></label>
@@ -352,7 +365,6 @@ legend{font-weight:500;margin-bottom:8px;font-size:16px}
 <label><input type="checkbox" id="r-diner" value="Le repas et la soirée" checked> Le repas et la soirée</label>
 </div></fieldset>
 </div>
-<label for="r-anec">Vos anecdotes<textarea id="r-anec" rows="5" placeholder="Il était une fois…"></textarea></label>
 <label for="r-msg">Un petit mot pour nous ?<textarea id="r-msg" placeholder="Allergies, âge des enfants, …"></textarea></label>
 <p class="err" id="err" hidden></p>
 <button class="go" type="submit" id="send">Envoyer ma réponse</button>
@@ -367,6 +379,21 @@ legend{font-weight:500;margin-bottom:8px;font-size:16px}
 <p style="margin:0">Si vous voulez modifier quelque chose, envoyez simplement une nouvelle réponse : nous garderons la plus récente.</p>
 <div class="acts"><button type="button" id="again">Envoyer une autre réponse</button></div>
 </div>
+<form id="af" novalidate role="tabpanel" aria-labelledby="t-anec" hidden>
+<p class="hint">Une anecdote vous revient ? Envoyez-la ici, même si vous avez déjà répondu.</p>
+<label for="a-nom">Prénom(s) et nom(s)<input type="text" id="a-nom" autocomplete="name" placeholder="Camille et Antoine Dupont"></label>
+<label for="a-mail">E-mail<input type="email" id="a-mail" autocomplete="email" inputmode="email" placeholder="camille@exemple.be"></label>
+<label for="a-txt">Vos anecdotes<textarea id="a-txt" rows="7" placeholder="Il était une fois…"></textarea></label>
+<p class="err" id="a-err" hidden></p>
+<button class="go" type="submit" id="a-send">Envoyer mes anecdotes</button>
+<div class="out" id="a-out" aria-live="polite"><p style="margin:0">L'envoi automatique n'a pas fonctionné. Copiez votre anecdote et envoyez-la à gael.et.cora@gmail.com :</p><div class="acts"><button type="button" id="a-copy">Copier l'anecdote</button><span id="a-copied" class="note"></span></div></div>
+</form>
+<div class="out thanks" id="a-done" aria-live="polite">
+<p class="ty">Merci, votre anecdote est bien arrivée&nbsp;!</p>
+<p style="margin:0">On a hâte de la lire. Une autre vous revient&nbsp;? N'hésitez pas.</p>
+<div class="acts"><button type="button" id="a-more">Envoyer une autre anecdote</button></div>
+</div>
+</div>
 </div>
 <div class="anec" id="anec" tabindex="-1">
 <div class="fw" aria-hidden="true"><svg id="fw"><g id="fw-g"></g></svg></div>
@@ -374,7 +401,7 @@ legend{font-weight:500;margin-bottom:8px;font-size:16px}
 <h2 id="a-ty"></h2>
 <p class="lead2">Nous nous réjouissons de vous voir le 15&nbsp;mai&nbsp;!</p>
 <p class="lead2" id="a-sub"></p>
-<button type="button" class="go" id="a-again">Envoyer une autre réponse</button>
+<div class="tyacts"><button type="button" class="go" id="a-share" hidden>Partager une anecdote</button><button type="button" class="go ghostbtn" id="a-again">Envoyer une autre réponse</button></div>
 </div>
 </div>
 </div></section>
@@ -560,6 +587,11 @@ addEventListener('resize',()=>{if(innerWidth>960&&drawer.classList.contains('ope
 $('copy-iban').addEventListener('click',async()=>{const b=$('copy-iban');try{await navigator.clipboard.writeText($('iban').textContent.replace(/\s/g,''));b.textContent='IBAN copié !'}catch(e){b.textContent='Sélectionnez l\'IBAN pour le copier'}setTimeout(()=>b.textContent="Copier l'IBAN",2500)});
 {const d=$('priv');$('priv-open').addEventListener('click',()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}});$('priv-close').addEventListener('click',()=>d.close());
 d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})}
+const tabs=[['t-pres','f'],['t-anec','af']];
+const showTab=k=>{tabs.forEach(([t,p],i)=>{const on=i===k;$(t).setAttribute('aria-selected',on);$(t).tabIndex=on?0:-1;$(p).hidden=!on});
+$('done').classList.remove('on');$('a-done').classList.remove('on')};
+tabs.forEach(([t],i)=>{$(t).addEventListener('click',()=>showTab(i));$(t).addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const j=1-i;showTab(j);$(tabs[j][0]).focus()}})});
+[['r-nom','a-nom'],['r-mail','a-mail']].forEach(([a,b])=>{$(a).addEventListener('input',()=>{$(b).value=$(a).value});$(b).addEventListener('input',()=>{$(a).value=$(b).value})});
 const GF='https://docs.google.com/forms/d/e/1FAIpQLScvXxJ3SNJIM-lx57PqTYZm8mochLyEIEaL0v1ArgKJBCrWHg/formResponse';
 const sync=()=>{$('venir').style.display=$('r-non').checked?'none':''};
 $('r-oui').addEventListener('change',sync);$('r-non').addEventListener('change',sync);sync();
@@ -575,7 +607,7 @@ const nom=$('r-nom').value.trim(),mail=$('r-mail').value.trim(),tel=$('r-tel').v
 const bad=!nom?['r-nom',"Indiquez votre nom pour que l'on sache qui répond."]:!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)?['r-mail','Indiquez une adresse e-mail valide.']:(tel.replace(/\D/g,'').length<8)?['r-tel','Indiquez un numéro de téléphone.']:null;
 if(bad){$('err').textContent=bad[1];$('err').hidden=false;$(bad[0]).focus();return}
 $('err').hidden=true;$('out').classList.remove('on');
-const oui=$('r-oui').checked,ad=Math.max(0,parseInt($('r-ad').value,10)||0),enf=Math.max(0,parseInt($('r-enf').value,10)||0),msg=$('r-msg').value.trim(),anec=$('r-anec').value.trim();
+const oui=$('r-oui').checked,ad=Math.max(0,parseInt($('r-ad').value,10)||0),enf=Math.max(0,parseInt($('r-enf').value,10)||0),msg=$('r-msg').value.trim();
 const d=new URLSearchParams();
 d.append('entry.614942920',nom);
 d.append('entry.2012070127',oui?'Avec joie':'Non malheureusement');
@@ -584,11 +616,10 @@ if(oui){d.append('entry.1699090355',String(ad));d.append('entry.543085675',Strin
 if(msg)d.append('entry.1034693604',msg);
 const btn=$('send');btn.disabled=true;btn.textContent='Envoi…';
 try{await fetch(GF,{method:'POST',mode:'no-cors',body:d});
-if(anec){const d2=new URLSearchParams();d2.append('entry.541079435',nom);d2.append('entry.643079481',mail);d2.append('entry.1571448175',anec);await fetch(GF2,{method:'POST',mode:'no-cors',body:d2})}
-if(oui){$('a-ty').textContent=`Merci ${nom}\u00a0!`;$('a-sub').textContent=anec?'Et merci pour votre anecdote, on a hâte de la lire\u00a0!':'Une anecdote vous revient plus tard\u00a0? Écrivez-nous à gael.et.cora@gmail.com.';
+if(oui){$('a-share').hidden=false;$('a-ty').textContent=`Merci ${nom}\u00a0!`;$('a-sub').textContent='Et si vous nous racontiez une anecdote à notre sujet\u00a0?';
 rw.classList.add('anec-mode');fwStart();$('rsvp').scrollIntoView({block:'start'});$('anec').focus({preventScroll:true})}
 else{$('ty').textContent=`Merci ${nom}, vous nous manquerez !`;$('f').hidden=true;$('done').classList.add('on');$('done').scrollIntoView({block:'nearest'})}}
-catch(err){$('txt').textContent=letter(nom,oui,ad,enf,msg)+(anec?`\n\nNotre anecdote :\n${anec}`:'')+`\n\n${mail} · ${tel}`;$('out').classList.add('on');$('copied').textContent='';$('out').scrollIntoView({block:'nearest'})}
+catch(err){$('txt').textContent=letter(nom,oui,ad,enf,msg)+`\n\n${mail} · ${tel}`;$('out').classList.add('on');$('copied').textContent='';$('out').scrollIntoView({block:'nearest'})}
 finally{btn.disabled=false;btn.textContent='Envoyer ma réponse'}
 });
 const GF2='https://docs.google.com/forms/d/e/1FAIpQLSc20l-XqWJlXuZO8c4wJ7Bq38LaGxV8DLRX8RG4nXGL2rnntQ/formResponse',rw=document.querySelector('.rsvp');
@@ -614,7 +645,20 @@ fwRun=rw.classList.contains('anec-mode')?requestAnimationFrame(fwLoop):0};
 const fwStart=()=>{fwFit();if(fwRun)return;fwLast=0;fwNext=0;
 if(rm.matches){if(!fwB.length)for(let i=0;i<3;i++){launch();const b=fwB[i];b.x=fwW*(.22+i*.28);b.ty=fwH*(.2+(i%2)*.16);explode(b);fwStep(b,.55)}return}
 fwRun=requestAnimationFrame(fwLoop)};
-$('a-again').addEventListener('click',()=>{rw.classList.remove('anec-mode');$('f').reset();sync();$('out').classList.remove('on');$('done').classList.remove('on');$('f').hidden=false;$('rsvp').scrollIntoView({block:'start'});$('r-nom').focus({preventScroll:true})});
+$('a-share').addEventListener('click',()=>{rw.classList.remove('anec-mode');$('a-nom').value=$('r-nom').value;$('a-mail').value=$('r-mail').value;showTab(1);$('rsvp').scrollIntoView({block:'start'});$('a-txt').focus({preventScroll:true})});
+$('af').addEventListener('submit',async e=>{e.preventDefault();
+const nom=$('a-nom').value.trim(),mail=$('a-mail').value.trim(),t=$('a-txt').value.trim();
+const bad=!nom?['a-nom',"Indiquez votre nom pour que l'on sache de qui vient l'anecdote."]:!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)?['a-mail','Indiquez une adresse e-mail valide.']:!t?['a-txt',"Écrivez votre anecdote avant de l'envoyer."]:null;
+if(bad){$('a-err').textContent=bad[1];$('a-err').hidden=false;$(bad[0]).focus();return}
+$('a-err').hidden=true;$('a-out').classList.remove('on');
+const d=new URLSearchParams();d.append('entry.541079435',nom);d.append('entry.643079481',mail);d.append('entry.1571448175',t);
+const b=$('a-send');b.disabled=true;b.textContent='Envoi…';
+try{await fetch(GF2,{method:'POST',mode:'no-cors',body:d});$('af').hidden=true;$('a-done').classList.add('on');$('a-done').scrollIntoView({block:'nearest'})}
+catch(err){$('a-copied').textContent='';$('a-out').classList.add('on')}
+finally{b.disabled=false;b.textContent='Envoyer mes anecdotes'}});
+$('a-more').addEventListener('click',()=>{$('a-txt').value='';$('a-done').classList.remove('on');$('af').hidden=false;$('a-txt').focus()});
+$('a-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('a-txt').value);$('a-copied').textContent='Copié ! Collez-le dans un e-mail.'}catch(e){$('a-copied').textContent="Sélectionnez le texte de l'anecdote pour le copier."}});
+$('a-again').addEventListener('click',()=>{rw.classList.remove('anec-mode');showTab(0);$('f').reset();sync();$('out').classList.remove('on');$('done').classList.remove('on');$('f').hidden=false;$('rsvp').scrollIntoView({block:'start'});$('r-nom').focus({preventScroll:true})});
 $('again').addEventListener('click',()=>{$('f').reset();sync();$('done').classList.remove('on');$('f').hidden=false;$('r-nom').focus()});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('txt').textContent);$('copied').textContent='Copié ! Collez-le dans un e-mail.'}catch(e){$('copied').textContent='Sélectionnez le texte ci-dessus pour le copier.'}});
 }
