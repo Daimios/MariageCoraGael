@@ -308,16 +308,14 @@ legend{font-weight:500;margin-bottom:8px;font-size:16px}
 .out button{background:var(--green);color:var(--bg);border:0;border-radius:999px;padding:10px 22px;min-height:44px;font-weight:600;cursor:pointer}
 .err{color:var(--acct);font-weight:500;margin:0}
 #venir{display:grid;gap:18px}
-.anec{display:none;max-width:1120px;width:100%;margin:0 auto}
-.rsvp.anec-mode>.intro,.rsvp.anec-mode>.contact,.rsvp.anec-mode>.fwrap{display:none}
-.rsvp.anec-mode>.anec{display:grid;grid-column:1/-1;grid-row:1/-1;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.fw{position:relative;align-self:stretch;min-height:360px}
+.yes{display:grid;gap:10px;text-align:center;justify-items:center}
+.yes:focus{outline:none}
+.yes h3{font-size:clamp(28px,3.4vw,38px);margin-top:-8px}
+.yes p{margin:0;max-width:46ch;font-size:17px}
+.yes .tyacts{justify-content:center;margin-top:12px}
+.fw{position:relative;width:100%;height:clamp(170px,22vw,230px)}
 .fw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-@media(max-width:820px){.rsvp.anec-mode>.anec{grid-template-columns:minmax(0,1fr)}.fw{min-height:0;height:190px}}
-.anec:focus{outline:none}
-.anec .lead2{font-size:18px;max-width:62ch;margin:0 0 12px}
-.anec .lead2:last-of-type{margin-bottom:26px}
-.out button.ghost{background:none;color:var(--green);border:1.5px solid var(--green)}
+@media(max-width:820px){.out button.ghost{background:none;color:var(--green);border:1.5px solid var(--green)}
 .thanks{background:var(--mint);border-style:solid;border-color:var(--green);padding:clamp(20px,3vw,34px)}
 .thanks .ty{margin:0;font:400 clamp(24px,3vw,30px)/1.2 Marcellus,serif;color:var(--green)}
 .go:disabled{opacity:.6;cursor:wait}
@@ -379,6 +377,13 @@ legend{font-weight:500;margin-bottom:8px;font-size:16px}
 <p style="margin:0">Si vous voulez modifier quelque chose, envoyez simplement une nouvelle réponse : nous garderons la plus récente.</p>
 <div class="acts"><button type="button" id="again">Envoyer une autre réponse</button></div>
 </div>
+<div class="yes" id="yes" tabindex="-1" hidden>
+<div class="fw" aria-hidden="true"><svg id="fw"><g id="fw-g"></g></svg></div>
+<h3 id="a-ty"></h3>
+<p>Nous nous réjouissons de vous voir le 15&nbsp;mai&nbsp;!</p>
+<p id="a-sub"></p>
+<div class="tyacts"><button type="button" class="go" id="a-share">Partager une anecdote</button><button type="button" class="go ghostbtn" id="a-again">Envoyer une autre réponse</button></div>
+</div>
 <form id="af" novalidate role="tabpanel" aria-labelledby="t-anec" hidden>
 <p class="hint">Une anecdote vous revient ? Envoyez-la ici, même si vous avez déjà répondu.</p>
 <label for="a-nom">Prénom(s) et nom(s)<input type="text" id="a-nom" autocomplete="name" placeholder="Camille et Antoine Dupont"></label>
@@ -393,15 +398,6 @@ legend{font-weight:500;margin-bottom:8px;font-size:16px}
 <p style="margin:0">On a hâte de la lire. Une autre vous revient&nbsp;? N'hésitez pas.</p>
 <div class="acts"><button type="button" id="a-more">Envoyer une autre anecdote</button></div>
 </div>
-</div>
-</div>
-<div class="anec" id="anec" tabindex="-1">
-<div class="fw" aria-hidden="true"><svg id="fw"><g id="fw-g"></g></svg></div>
-<div class="anec-txt">
-<h2 id="a-ty"></h2>
-<p class="lead2">Nous nous réjouissons de vous voir le 15&nbsp;mai&nbsp;!</p>
-<p class="lead2" id="a-sub"></p>
-<div class="tyacts"><button type="button" class="go" id="a-share" hidden>Partager une anecdote</button><button type="button" class="go ghostbtn" id="a-again">Envoyer une autre réponse</button></div>
 </div>
 </div>
 </div></section>
@@ -589,7 +585,7 @@ $('copy-iban').addEventListener('click',async()=>{const b=$('copy-iban');try{awa
 d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})}
 const tabs=[['t-pres','f'],['t-anec','af']];
 const showTab=k=>{tabs.forEach(([t,p],i)=>{const on=i===k;$(t).setAttribute('aria-selected',on);$(t).tabIndex=on?0:-1;$(p).hidden=!on});
-$('done').classList.remove('on');$('a-done').classList.remove('on')};
+$('done').classList.remove('on');$('a-done').classList.remove('on');$('yes').hidden=true};
 tabs.forEach(([t],i)=>{$(t).addEventListener('click',()=>showTab(i));$(t).addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const j=1-i;showTab(j);$(tabs[j][0]).focus()}})});
 [['r-nom','a-nom'],['r-mail','a-mail']].forEach(([a,b])=>{$(a).addEventListener('input',()=>{$(b).value=$(a).value});$(b).addEventListener('input',()=>{$(a).value=$(b).value})});
 const GF='https://docs.google.com/forms/d/e/1FAIpQLScvXxJ3SNJIM-lx57PqTYZm8mochLyEIEaL0v1ArgKJBCrWHg/formResponse';
@@ -617,7 +613,7 @@ if(msg)d.append('entry.1034693604',msg);
 const btn=$('send');btn.disabled=true;btn.textContent='Envoi…';
 try{await fetch(GF,{method:'POST',mode:'no-cors',body:d});
 if(oui){$('a-share').hidden=false;$('a-ty').textContent=`Merci ${nom}\u00a0!`;$('a-sub').textContent='Et si vous nous racontiez une anecdote à notre sujet\u00a0?';
-rw.classList.add('anec-mode');fwStart();$('rsvp').scrollIntoView({block:'start'});$('anec').focus({preventScroll:true})}
+$('f').hidden=true;$('yes').hidden=false;fwStart();$('yes').scrollIntoView({block:'nearest'});$('yes').focus({preventScroll:true})}
 else{$('ty').textContent=`Merci ${nom}, vous nous manquerez !`;$('f').hidden=true;$('done').classList.add('on');$('done').scrollIntoView({block:'nearest'})}}
 catch(err){$('txt').textContent=letter(nom,oui,ad,enf,msg)+`\n\n${mail} · ${tel}`;$('out').classList.add('on');$('copied').textContent='';$('out').scrollIntoView({block:'nearest'})}
 finally{btn.disabled=false;btn.textContent='Envoyer ma réponse'}
@@ -641,11 +637,11 @@ b.g.setAttribute('opacity',o.toFixed(2));return true};
 const fwLoop=now=>{const dt=fwLast?Math.min(.05,Math.max(0,(now-fwLast)/1000)):0;fwLast=now;
 if(now>fwNext&&fwB.length<7){launch();fwNext=now+350+Math.random()*650}
 for(let i=fwB.length-1;i>=0;i--)if(!fwStep(fwB[i],dt))fwB.splice(i,1);
-fwRun=rw.classList.contains('anec-mode')?requestAnimationFrame(fwLoop):0};
+fwRun=$('yes').hidden?0:requestAnimationFrame(fwLoop)};
 const fwStart=()=>{fwFit();if(fwRun)return;fwLast=0;fwNext=0;
 if(rm.matches){if(!fwB.length)for(let i=0;i<3;i++){launch();const b=fwB[i];b.x=fwW*(.22+i*.28);b.ty=fwH*(.2+(i%2)*.16);explode(b);fwStep(b,.55)}return}
 fwRun=requestAnimationFrame(fwLoop)};
-$('a-share').addEventListener('click',()=>{rw.classList.remove('anec-mode');$('a-nom').value=$('r-nom').value;$('a-mail').value=$('r-mail').value;showTab(1);$('rsvp').scrollIntoView({block:'start'});$('a-txt').focus({preventScroll:true})});
+$('a-share').addEventListener('click',()=>{$('a-nom').value=$('r-nom').value;$('a-mail').value=$('r-mail').value;showTab(1);$('rsvp').scrollIntoView({block:'start'});$('a-txt').focus({preventScroll:true})});
 $('af').addEventListener('submit',async e=>{e.preventDefault();
 const nom=$('a-nom').value.trim(),mail=$('a-mail').value.trim(),t=$('a-txt').value.trim();
 const bad=!nom?['a-nom',"Indiquez votre nom pour que l'on sache de qui vient l'anecdote."]:!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)?['a-mail','Indiquez une adresse e-mail valide.']:!t?['a-txt',"Écrivez votre anecdote avant de l'envoyer."]:null;
@@ -658,7 +654,7 @@ catch(err){$('a-copied').textContent='';$('a-out').classList.add('on')}
 finally{b.disabled=false;b.textContent='Envoyer mes anecdotes'}});
 $('a-more').addEventListener('click',()=>{$('a-txt').value='';$('a-done').classList.remove('on');$('af').hidden=false;$('a-txt').focus()});
 $('a-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('a-txt').value);$('a-copied').textContent='Copié ! Collez-le dans un e-mail.'}catch(e){$('a-copied').textContent="Sélectionnez le texte de l'anecdote pour le copier."}});
-$('a-again').addEventListener('click',()=>{rw.classList.remove('anec-mode');showTab(0);$('f').reset();sync();$('out').classList.remove('on');$('done').classList.remove('on');$('f').hidden=false;$('rsvp').scrollIntoView({block:'start'});$('r-nom').focus({preventScroll:true})});
+$('a-again').addEventListener('click',()=>{showTab(0);$('f').reset();sync();$('out').classList.remove('on');$('done').classList.remove('on');$('f').hidden=false;$('rsvp').scrollIntoView({block:'start'});$('r-nom').focus({preventScroll:true})});
 $('again').addEventListener('click',()=>{$('f').reset();sync();$('done').classList.remove('on');$('f').hidden=false;$('r-nom').focus()});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('txt').textContent);$('copied').textContent='Copié ! Collez-le dans un e-mail.'}catch(e){$('copied').textContent='Sélectionnez le texte ci-dessus pour le copier.'}});
 }
