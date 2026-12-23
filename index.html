@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <title>Mariage Coralie et Gaël</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22240%20236%20774%20832%22%3E%3Cg%20fill%3D%22%234F7D5F%22%3E%3Cpath%20d%3D%22M771%20271%20C724%20278%20659%20253%20584%20253%20C394%20248%20251%20399%20253%20568%20C254%20728%20383%20845%20564%20846%20C637%20849%20699%20830%20740%20810%20L767%20688%20H758%20C719%20775%20662%20823%20581%20826%20C434%20829%20342%20712%20342%20555%20C342%20395%20440%20273%20575%20273%20C662%20273%20736%20324%20755%20405%20H765%20C765%20360%20760%20315%20771%20271%20Z%22/%3E%3Cpath%20d%3D%22M405%20708%20C438%20570%20561%20450%20716%20451%20C797%20449%20870%20483%20927%20473%20C920%20522%20920%20568%20920%20615%20H909%20C883%20529%20815%20469%20731%20470%20C588%20470%20486%20595%20488%20753%20C488%20766%20489%20778%20490%20789%20C460%20769%20432%20740%20405%20708%20Z%22/%3E%3Cpath%20d%3D%22M402%20819%20C432%20833%20467%20844%20502%20851%20C534%20951%20626%201034%20729%201033%20C789%201033%20828%201014%20851%20982%20C864%20963%20858%20883%20858%20841%20C858%20781%20838%20768%20785%20764%20V753%20L1002%20748%20V758%20C965%20766%20946%20784%20942%20820%20C936%20866%20935%20960%20947%20983%20C886%201027%20806%201056%20726%201056%20C572%201056%20423%20954%20402%20819%20Z%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:search" content="Site de mariage en français pour Coralie et Gaël, le 15 mai 2027 au Château-Ferme de Profondval, avec compte à rebours, programme de la journée en frise horaire, accès, informations pratiques, liste de mariage pour un voyage en famille et formulaire de réponse. Illustration animée d'une ferme-château en carré au milieu des prés, qui passe en boucle du jour à la nuit avec coucher de soleil, lune, étoiles et guirlandes lumineuses, dans des tons vert sauge et jaune citron. Le jour, des invités discutent autour de mange-debouts devant le château ; la nuit, des notes de musique s'en échappent. Wedding website, faire-part en ligne, RSVP.">
@@ -279,8 +280,9 @@ details p:last-child{margin-bottom:18px}
 <style>
 .rsvp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;grid-template-areas:'intro form' 'contact form';gap:0 clamp(24px,5vw,64px);align-items:start}
 .rsvp .intro{grid-area:intro}.rsvp .fwrap{grid-area:form}.rsvp .contact{grid-area:contact}
-.rsvp .intro p:last-child{margin-bottom:0}
-.rsvp .when{font:400 30px Marcellus,serif;color:var(--acct);margin:0 0 10px}
+.rsvp .intro h3{font-size:clamp(24px,2.6vw,28px);color:var(--green);margin:30px 0 10px}
+.rsvp .intro h2+h3{margin-top:6px}
+.rsvp .when{font:inherit;font-weight:700;color:var(--acct);margin:0 0 10px}
 form{display:grid;gap:18px}
 .rcard{background:var(--mint);border-radius:20px;padding:clamp(16px,3vw,30px)}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:999px;padding:4px;margin-bottom:22px}
@@ -319,13 +321,16 @@ legend{font-weight:500;margin-bottom:8px;font-size:16px}
 .thanks{background:var(--mint);border-style:solid;border-color:var(--green);padding:clamp(20px,3vw,34px)}
 .thanks .ty{margin:0;font:400 clamp(24px,3vw,30px)/1.2 Marcellus,serif;color:var(--green)}
 .go:disabled{opacity:.6;cursor:wait}
-@media(max-width:820px){.rsvp{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:'intro' 'form' 'contact';row-gap:20px}.rsvp .when{font-size:24px}}
+@media(max-width:820px){.rsvp{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:'intro' 'form' 'contact';row-gap:20px}}
 </style>
 <section class="band" id="rsvp"><div class="wrap rsvp">
 <div class="intro">
-<h2>Serez-vous des nôtres ?</h2>
-<p class="when">Réponse avant le 15 février 2027</p>
+<h2>Quelques questions pour vous</h2>
+<h3>Serez-vous des nôtres&nbsp;?</h3>
+<p class="when">RSVP souhaité avant le 15 février 2027</p>
 <p>Remplissez le formulaire : votre réponse nous arrive directement.</p>
+<h3>Partagez vos anecdotes</h3>
+<p class="when">Anecdotes souhaitées avant le 15 avril 2027</p>
 <p>Parce que cette journée est l'occasion de se retrouver, mais aussi de se remémorer tous ces petits et grands moments partagés ensemble, nous aimerions recueillir vos meilleures anecdotes à notre sujet&nbsp;!</p>
 <p>Que ce soit à propos de Cora, de Gaël ou des deux, les histoires drôles, improbables, mémorables ou un peu embarrassantes sont les bienvenues&nbsp;!</p>
 <p>Envoyez-nous une ou plusieurs anecdotes qui vous reviennent en tête. On compte sur vous pour faire remonter quelques souvenirs&nbsp;!</p>
@@ -429,7 +434,6 @@ legend{font-weight:500;margin-bottom:8px;font-size:16px}
 <dl>
 <dt>Bénéficiaire</dt><dd>Coralie Michiels</dd>
 <dt>IBAN</dt><dd id="iban">BE38 0828 0385 3572</dd>
-<dt>Communication</dt><dd>Mariage CG + vos noms</dd>
 </dl>
 <button type="button" id="copy-iban">Copier l'IBAN</button>
 </div>
