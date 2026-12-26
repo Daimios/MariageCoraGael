@@ -521,7 +521,8 @@ for(let k=1;k<12;k++){const t=k/12,u=1-t,x=u*u*x0+2*u*t*cx+t*t*x1,y=u*u*y0+2*u*t
 d+=`<g class="bk" data-t="${(.6+(bi*7%40)/100).toFixed(2)}" opacity="0"><circle class="tw" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${cols[bi%3]}" style="animation-delay:${(bi%5)*.3}s"/></g>`;bi++}return d}).join('');
 const bulbs=[...lights.querySelectorAll('.bk')];
 const cl=v=>Math.min(1,Math.max(0,v)),ease=x=>x<.5?2*x*x:1-((2-2*x)**2)/2;
-const setP=p=>{
+let lastP=-1;
+const setP=p=>{if(Math.abs(p-lastP)<.0004)return;lastP=p;
 night.style.opacity=cl(p*1.15).toFixed(3);
 stars.style.opacity=cl((p-.55)/.35).toFixed(3);
 const s=ease(cl(p/.55));sunA.setAttribute('transform',`translate(0 ${(s*230).toFixed(1)})`);
@@ -576,8 +577,13 @@ n.g.setAttribute('opacity',(Math.min(1,n.t/.4)*(1-a)).toFixed(2))}};
 life(performance.now(),0);
 const DAY=5000,FADE=12000,NIGHT=7000,CYCLE=DAY+FADE+NIGHT+FADE;let st=0,run=0;
 const at=e=>{e%=CYCLE;if(e<DAY)return 0;e-=DAY;if(e<FADE)return e/FADE;e-=FADE;if(e<NIGHT)return 1;return 1-(e-NIGHT)/FADE};
-const step=now=>{if(!st)st=now;const p=at(now-st);setP(p);life(now,p);run=requestAnimationFrame(step)};
-const go=()=>{cancelAnimationFrame(run);st=0;if(rm.matches){setP(0);return}run=requestAnimationFrame(step)};
+let heroOn=true,paused=0;
+const step=now=>{if(!st)st=now;if(!heroOn||document.hidden){paused=now;run=0;return}
+const p=at(now-st);setP(p);life(now,p);run=requestAnimationFrame(step)};
+const resume=()=>{if(run||rm.matches||!heroOn||document.hidden)return;if(paused){st+=performance.now()-paused;paused=0;lastT=0}run=requestAnimationFrame(step)};
+const go=()=>{cancelAnimationFrame(run);run=0;st=0;paused=0;lastP=-1;if(rm.matches){setP(0);return}run=requestAnimationFrame(step)};
+new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;if(heroOn)resume()}).observe(hero);
+document.addEventListener('visibilitychange',resume);
 rm.addEventListener?.('change',go);go();
 
 
@@ -596,6 +602,11 @@ const showTab=k=>{tabs.forEach(([t,p],i)=>{const on=i===k;$(t).setAttribute('ari
 $('done').classList.remove('on');$('a-done').classList.remove('on');$('yes').hidden=true};
 tabs.forEach(([t],i)=>{$(t).addEventListener('click',()=>showTab(i));$(t).addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const j=1-i;showTab(j);$(tabs[j][0]).focus()}})});
 [['r-nom','a-nom'],['r-mail','a-mail']].forEach(([a,b])=>{$(a).addEventListener('input',()=>{$(b).value=$(a).value});$(b).addEventListener('input',()=>{$(a).value=$(b).value})});
+const DRAFT='cg-draft',draftIds=['r-nom','r-mail','r-tel','r-oui','r-non','r-ad','r-enf','r-ceremonie','r-vin','r-diner','r-msg','a-nom','a-mail','a-txt'];
+const saveDraft=()=>{try{const o={};draftIds.forEach(i=>{const e=$(i);o[i]=/checkbox|radio/.test(e.type)?e.checked:e.value});sessionStorage.setItem(DRAFT,JSON.stringify(o))}catch(e){}};
+const clearDraft=ids=>{try{const o=JSON.parse(sessionStorage.getItem(DRAFT)||'{}');ids.forEach(i=>delete o[i]);sessionStorage.setItem(DRAFT,JSON.stringify(o))}catch(e){}};
+try{const o=JSON.parse(sessionStorage.getItem(DRAFT)||'null');if(o)draftIds.forEach(i=>{if(!(i in o))return;const e=$(i);if(/checkbox|radio/.test(e.type))e.checked=!!o[i];else e.value=o[i]})}catch(e){}
+$('rcard').addEventListener('input',saveDraft);$('rcard').addEventListener('change',saveDraft);
 const GF='https://docs.google.com/forms/d/e/1FAIpQLScvXxJ3SNJIM-lx57PqTYZm8mochLyEIEaL0v1ArgKJBCrWHg/formResponse';
 const sync=()=>{$('venir').style.display=$('r-non').checked?'none':''};
 $('r-oui').addEventListener('change',sync);$('r-non').addEventListener('change',sync);sync();
@@ -619,7 +630,7 @@ d.append('entry.280246998',mail);d.append('entry.655133248',tel);
 if(oui){d.append('entry.1699090355',String(ad));d.append('entry.543085675',String(enf));moments().forEach(m=>d.append('entry.1315124391',m))}
 if(msg)d.append('entry.1034693604',msg);
 const btn=$('send');btn.disabled=true;btn.textContent='Envoi…';
-try{await fetch(GF,{method:'POST',mode:'no-cors',body:d});
+try{await fetch(GF,{method:'POST',mode:'no-cors',body:d});clearDraft(['r-tel','r-oui','r-non','r-ad','r-enf','r-ceremonie','r-vin','r-diner','r-msg']);
 if(oui){$('a-share').hidden=false;$('a-ty').textContent=`Merci ${nom}\u00a0!`;$('a-sub').textContent='Et si vous nous racontiez une anecdote à notre sujet\u00a0?';
 $('f').hidden=true;$('yes').hidden=false;fwStart();$('yes').scrollIntoView({block:'nearest'});$('yes').focus({preventScroll:true})}
 else{$('ty').textContent=`Merci ${nom}, vous nous manquerez !`;$('f').hidden=true;$('done').classList.add('on');$('done').scrollIntoView({block:'nearest'})}}
@@ -657,7 +668,7 @@ if(bad){$('a-err').textContent=bad[1];$('a-err').hidden=false;$(bad[0]).focus();
 $('a-err').hidden=true;$('a-out').classList.remove('on');
 const d=new URLSearchParams();d.append('entry.541079435',nom);d.append('entry.643079481',mail);d.append('entry.1571448175',t);
 const b=$('a-send');b.disabled=true;b.textContent='Envoi…';
-try{await fetch(GF2,{method:'POST',mode:'no-cors',body:d});$('af').hidden=true;$('a-done').classList.add('on');$('a-done').scrollIntoView({block:'nearest'})}
+try{await fetch(GF2,{method:'POST',mode:'no-cors',body:d});clearDraft(['a-txt']);$('af').hidden=true;$('a-done').classList.add('on');$('a-done').scrollIntoView({block:'nearest'})}
 catch(err){$('a-copied').textContent='';$('a-out').classList.add('on')}
 finally{b.disabled=false;b.textContent='Envoyer mes anecdotes'}});
 $('a-more').addEventListener('click',()=>{$('a-txt').value='';$('a-done').classList.remove('on');$('af').hidden=false;$('a-txt').focus()});
